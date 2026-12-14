@@ -1,15 +1,25 @@
-# Technology stack
+# Intent: Record approved technology choices when technology is relevant
 
-Document approved technology choices here. Do not select or change the stack without user approval.
+# Technology stack (optional)
 
-## Languages and frameworks
+Use this file for projects with software, data, automation, electronics, machinery, or technical infrastructure. **Do not require a software stack for a physical product, service, editorial project, or business process.** For broader conditions, use [CONSTRAINTS.md](CONSTRAINTS.md).
 
-Not yet specified.
+## Approved tools and technology
 
-## Tools and dependencies
+Not specified.
 
-Not yet specified.
+## Existing technology to preserve
 
-## Deployment
+Not assessed.
 
-Not yet specified.
+## Dependencies, interoperability, maintenance
+
+Not assessed.
+
+## Testing or technical validation
+
+Not specified.
+
+## Decisions pending human approval
+
+None recorded.
