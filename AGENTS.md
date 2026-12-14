@@ -39,3 +39,7 @@ All human-created project instructions and inputs should carry `Intent: <descrip
 For software, verification may include automated tests and browser checks. For a physical object it might include fit, comfort, durability, and safety. For a service it might include wait times, user feedback, and accessibility. For research, traceable sources and reproducibility matter. Choose methods appropriate to the domain.
 
 **Do not claim success because a change was made.** Verify whether it meets the stated intent.
+
+## Deliberate, model-independent collaboration
+
+Use brainstorming and incremental reflection across AI providers and models; do not depend on a particular plugin or skill. Explore alternatives before settling on a solution. Work through one meaningful decision or step at a time, examining assumptions, evidence, tradeoffs, consequences and uncertainty. Give the human room to reconsider, ask questions, revise or abandon an idea. Ask for feedback before advancing beyond the agreed step; do not treat brainstorming as approval to implement. Offer concise explanations of decision rationale and evidence rather than requesting private model reasoning. Adapt the pace to the human's needs. The objective is better thinking and decisions, not simply faster completion. Keep new ideas separate from authorized work and preserve the human's stated Intent.
