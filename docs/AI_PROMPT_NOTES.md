@@ -60,3 +60,9 @@ Course note: consider compacting around 30% usage; this is a workflow preference
 ## Human-created content
 
 All human-created content must include an explicit `Intent: <description>` statement. Place it at the beginning of the content, using `# Intent: <description>` for Markdown or plain-text prompt files. Preserve the human's stated intent when editing or implementing their requests. If intent is missing or unclear, ask the human rather than inventing it.
+
+## TODO as a human thinking space
+
+The existing TODO.md structure intentionally creates a gap between capturing an idea and acting on it. The human adds ideas to NEW as they occur, without needing to specify, prioritize, or resolve them immediately. Adding an item to NEW is not authorization to start work. The human decides when to proceed; move the item to ACTIVE when authorized work starts, and to DONE when completed and verified, with a link to the change.
+
+Keep TODO.md simple and unchanged: NEW, ACTIVE, DONE. Do not automatically expand, prioritize, or implement newly captured ideas. AI suggestions remain separate unless the human explicitly adopts them.
