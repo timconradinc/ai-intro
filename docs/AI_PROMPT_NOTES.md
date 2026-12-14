@@ -56,3 +56,7 @@ Course note: consider compacting around 30% usage; this is a workflow preference
 3. Document intent, stack, brand and status.
 4. Maintain AGENTS.md as the entry point.
 5. Track only user-requested work in TODO.md, moving NEW to ACTIVE to DONE with implementation links.
+
+## Human-created content
+
+All human-created content must include an explicit `Intent: <description>` statement. Place it at the beginning of the content, using `# Intent: <description>` for Markdown or plain-text prompt files. Preserve the human's stated intent when editing or implementing their requests. If intent is missing or unclear, ask the human rather than inventing it.
