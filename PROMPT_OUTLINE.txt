@@ -1,0 +1,9 @@
+# Intent: Build a widget
+
+## Description
+
+These are the things to do.
+
+## Instructions
+
+Do not start development yet. Please write a detailed specification for review.
