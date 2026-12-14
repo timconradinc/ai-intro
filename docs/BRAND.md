@@ -1,27 +1,35 @@
-# Brand
+# Intent: Document approved identity, design, and communication guidelines
 
-Project-specific visual and writing guidelines. No brand choices have been approved yet.
+# Brand and design (optional)
 
-## Fonts
+This file is applicable to software, physical objects, packaging, services, publications, and other work where identity or presentation matters. Do not adopt a reference project's visual choices automatically.
 
-To be specified.
+## Purpose and intended audience
 
-## Colors
+Not specified.
 
-To be specified.
+## Visual language
 
-## Surfaces and layout
+[Colors, materials, shapes, typography, textures, spacing, finish, or other relevant characteristics.]
 
-To be specified.
+## Tone and language
+
+[Voice, vocabulary, accessibility, reading level, packaging, signage, or interface copy.]
+
+## Functional design considerations
+
+[Usability, ergonomic requirements, environmental context, accessibility, consistency.]
+
+## Existing elements to preserve
+
+Not assessed.
 
 ## Avoid
 
-To be specified.
-
-## Tone
-
-To be specified.
+[Explicitly rejected visual directions or communication styles.]
 
 ## Reference
 
-Example brand specification from the course: https://github.com/ed-donner/accountable/blob/main/docs/BRAND.md
+Example only: https://github.com/ed-donner/accountable/blob/main/docs/BRAND.md
+
+The reference is not an approved brand for other projects.
