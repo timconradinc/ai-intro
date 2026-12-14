@@ -66,3 +66,7 @@ All human-created content must include an explicit `Intent: <description>` state
 The existing TODO.md structure intentionally creates a gap between capturing an idea and acting on it. The human adds ideas to NEW as they occur, without needing to specify, prioritize, or resolve them immediately. Adding an item to NEW is not authorization to start work. The human decides when to proceed; move the item to ACTIVE when authorized work starts, and to DONE when completed and verified, with a link to the change.
 
 Keep TODO.md simple and unchanged: NEW, ACTIVE, DONE. Do not automatically expand, prioritize, or implement newly captured ideas. AI suggestions remain separate unless the human explicitly adopts them.
+
+## Deliberate, model-independent collaboration
+
+Use brainstorming and incremental reflection across AI providers and models; do not depend on a particular plugin or skill. Explore alternatives before settling on a solution. Work through one meaningful decision or step at a time, examining assumptions, evidence, tradeoffs, consequences and uncertainty. Give the human room to reconsider, ask questions, revise or abandon an idea. Ask for feedback before advancing beyond the agreed step; do not treat brainstorming as approval to implement. Offer concise explanations of decision rationale and evidence rather than requesting private model reasoning. Adapt the pace to the human's needs. The objective is better thinking and decisions, not simply faster completion. Keep new ideas separate from authorized work and preserve the human's stated Intent.
