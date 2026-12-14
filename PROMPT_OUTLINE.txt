@@ -1,9 +1,32 @@
-# Intent: Build a widget
+# Intent: [State the human's goal]
+
+## Work type
+
+[Create something new | Examine an existing product/process | Improve an existing product/process | Research or evaluate]
 
 ## Description
 
-These are the things to do.
+[Describe what exists, what should change, who it is for, and why. Keep this in the human's own terms.]
+
+## References and evidence
+
+[Files, links, observations, feedback, photographs, measurements, previous attempts, or comparable examples.]
+
+## Constraints
+
+[What must remain unchanged; available time, materials, resources, budget, tools, rules, and risks.]
 
 ## Instructions
 
-Do not start development yet. Please write a detailed specification for review.
+Do not start implementation, construction, writing the final deliverable, or making changes yet.
+
+First:
+1. Restate my intent without changing its meaning.
+2. Examine the current state if an existing product/process is involved.
+3. Identify what already works and must be preserved.
+4. Propose a detailed specification and alternative improvements with tradeoffs.
+5. Define measurable or observable success criteria and appropriate verification methods.
+6. State assumptions, uncertainties, and decisions requiring my input.
+7. Wait for explicit approval before implementing any changes.
+
+Place AI-suggested ideas in docs/IMPROVEMENTS.md; do not put them into TODO.md unless I explicitly approve them.
