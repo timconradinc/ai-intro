@@ -1,0 +1,58 @@
+# AI Prompt Notes
+
+Course repository: https://github.com/ed-donner/accountable
+
+## Progressive disclosure
+
+Keep core agent instructions short. Point to specialized documents and skills so the assistant can load relevant details when needed.
+
+## Playwright
+
+Microsoft browser automation tool. Add its MCP server to a Claude Code project:
+
+```sh
+claude mcp add -s project playwright -- npx @playwright/mcp@latest
+```
+
+## Skills
+
+Skills are packaged instructions for specific tasks, typically organized as a directory containing SKILL.md and optional supporting files. Project skills can live in `.claude/skills/<skill-name>/SKILL.md`. Skills can be discovered automatically; their full instructions are generally loaded when relevant rather than inserted into every prompt.
+
+Example source for a brand skill: https://github.com/ed-donner/accountable/blob/main/docs/BRAND.md
+
+Explore https://skills.sh and the Superpowers brainstorming skill. Explore the frontend-design plugin. Review third-party skills and permissions before installation.
+
+## Scopes
+
+| Scope | Purpose |
+| --- | --- |
+| Managed | Organization or IT-managed policy |
+| Local | Personal settings for this project, not shared |
+| Project | Shared project settings |
+| User | Personal settings across repositories |
+
+## Claude Code commands
+
+| Command | Purpose |
+| --- | --- |
+| `/model` | Switch models |
+| `/effort` | Adjust reasoning effort |
+| `/context` | Inspect context usage |
+| `/memory` | Manage memory; review automatic memory settings to avoid unwanted persistence |
+| `/usage` | View usage |
+| `/permissions` | Review and set permissions |
+| Shift-Tab | Cycle permission modes |
+| `/compact` | Summarize conversation context |
+| `/statusline` | Configure status line |
+
+Status line request: `Please show a context usage bar with a percentage.`
+
+Course note: consider compacting around 30% usage; this is a workflow preference, not a fixed technical requirement. Commands and settings may vary by installed Claude Code version.
+
+## Project workflow
+
+1. Write PROMPT_OUTLINE.txt.
+2. Ask for a detailed specification before development.
+3. Document intent, stack, brand and status.
+4. Maintain AGENTS.md as the entry point.
+5. Track only user-requested work in TODO.md, moving NEW to ACTIVE to DONE with implementation links.
