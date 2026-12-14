@@ -1,23 +1,41 @@
-# PROJECTTITLE
+# Intent: Guide AI-assisted work across disciplines while preserving human control
 
-[Description of the project.]
+# Project agent instructions
+
+This repository supplies reusable guidelines. In a project that copies these templates, replace placeholders with that project's actual purpose.
 
 ## Where to find things
 
-- docs/intent.md: what we're building
-- docs/TECH_STACK.md: the stack
-- docs/BRAND.md: the UI
-- docs/STATUS.md: what's done
-- TODO.md: user-requested work
+- `docs/intent.md`: human intent, desired outcomes, success criteria
+- `docs/CURRENT_STATE.md`: existing product/process and evidence
+- `docs/CONSTRAINTS.md`: materials, budget, rules, limits, compatibility
+- `docs/IMPROVEMENTS.md`: suggestions **not yet approved**
+- `docs/EVALUATION.md`: checks, measurements, usability, quality criteria
+- `docs/TECH_STACK.md`: implementation stack, if applicable
+- `docs/BRAND.md`: design language, if applicable
+- `docs/STATUS.md`: work performed and evidence
+- `docs/WORKFLOWS.md`: examples across disciplines
+- `TODO.md`: authorized work only
 
-## Instructions
+## Operating rules
 
-- Use progressive disclosure: consult relevant documents as needed.
-- Do not begin development before the specification is approved.
-- Update docs/STATUS.md when you finish a piece of work.
-- Maintain TODO.md, moving user-requested items from NEW to ACTIVE to DONE.
-- Include a link to the implementing change for completed items.
+1. Start from human-authored `Intent:`; do not replace it with an AI-authored goal.
+2. Use progressive disclosure: read only the relevant detailed documentation for the task.
+3. Distinguish observations, evidence, assumptions, suggestions, decisions, and completed work.
+4. **For an existing product or process, inspect the current state before proposing edits.** Identify what already works and what must be preserved.
+5. Produce a specification or proposed plan first; obtain human approval before execution. Do not interpret discussion or an AI suggestion as authorization.
+6. Keep suggestions in `docs/IMPROVEMENTS.md`. Only the human can add or explicitly approve items for `TODO.md`.
+7. Move authorized tasks `NEW → ACTIVE → DONE`. Do not mark an item DONE until its applicable acceptance checks pass; add evidence and a link to its commit, document version, change record, or other traceable result.
+8. Update `docs/STATUS.md` after an approved piece of work. Record what changed, how it was verified, open issues, and a traceable reference.
+9. Preserve project-specific safety, accessibility, privacy, brand, legal, material, and budget constraints; do not assume all projects involve code.
+10. Work in reviewable increments and request human feedback before moving beyond an unapproved scope.
 
 ## Human-created content
 
-All human-created content must include an explicit `Intent: <description>` statement. Place it at the beginning of the content, using `# Intent: <description>` for Markdown or plain-text prompt files. Preserve the human's stated intent when editing or implementing their requests. If intent is missing or unclear, ask the human rather than inventing it.
+All human-created project instructions and inputs should carry `Intent: <description>` at the start. If missing or unclear, flag it and ask the human to supply the intent. Do not rewrite their intent silently.
+
+## Disciplines and evidence
+
+For software, verification may include automated tests and browser checks. For a physical object it might include fit, comfort, durability, and safety. For a service it might include wait times, user feedback, and accessibility. For research, traceable sources and reproducibility matter. Choose methods appropriate to the domain.
+
+**Do not claim success because a change was made.** Verify whether it meets the stated intent.
