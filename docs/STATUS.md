@@ -1,17 +1,31 @@
+# Intent: Record verified work and the current stage without overstating progress
+
 # Project status
 
-## Current state
+## Current stage
 
-Project documentation templates initialized. No application development has started.
+Framework templates are available. No discipline-specific project has been scoped or implemented.
 
 ## Completed work
 
+[Record verified deliverables and traceable links; do not infer completion from an AI response.]
+
 ## In progress
 
-## Blockers and open decisions
+[Authorized, active work only.]
 
-Project intent, technology stack, and brand require project-specific input.
+## Evaluation results
+
+[Observed outcomes, tests, user feedback, measurements, comparisons, and limitations.]
+
+## Open questions and blockers
+
+[Unresolved decisions and missing evidence.]
+
+## Next review point
+
+[What human feedback or evidence is required before another change.]
 
 ## Update instructions
 
-Update this file after completing a piece of work. Record what changed, verification performed, and any unresolved issues.
+After each approved, completed piece of work, record the change, date, verification method, result, and link to its commit, document version, issue, or physical change record. Align DONE entries in TODO.md with verified work.
