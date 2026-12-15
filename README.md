@@ -2,34 +2,27 @@
 
 # AI Intro: intent-led workflows
 
-Optional starting structures for working with any AI, from brainstorming to code. Adapted from [Ed Donner's Accountable project](https://github.com/ed-donner/accountable/tree/main/docs).
+A minimal starting structure for working with any AI, from brainstorming to code. Adapted from [Ed Donner's Accountable project](https://github.com/ed-donner/accountable/tree/main/docs).
 
-**Intent → Examine → Specify → Approve → Execute → Verify → Learn.** The human states the outcome. The AI examines what exists, proposes options and success criteria, and waits for approval. It makes a small change, preserves what works, verifies against the intent, and records the result. AI suggestions are proposals, never approvals.
+**Intent → Examine → Specify → Approve → Execute → Verify → Learn.** The human states the outcome. The AI examines what exists, proposes options and success criteria, and waits for approval. It makes a small change, verifies it against the intent, and records the result. AI suggestions are proposals, never approvals.
 
-## Choose a level
+## Files
 
-Copy one folder's contents into your project. For product and code, also copy the top-level [TODO.md](TODO.md); for code, also copy [AI-LOCK.md](AI-LOCK.md). Fill in the `Intent:` lines. Move up a level when you need to.
-
-| Level | Use for | Adds |
+| File | Who writes it | Role |
 | --- | --- | --- |
-| [brainstorm](templates/brainstorm) | Exploring an idea; nothing built yet | `AGENTS.md`, `PROMPT.txt`, `docs/IDEAS.md` |
-| [product](templates/product) | Any planned work: physical, service, writing, research | `docs/PROJECT.md`, `docs/STATUS.md`, plus top-level `TODO.md` |
-| [code](templates/code) | Software, especially with several AI sessions | Test and lock rules, optional Claude brand skill, plus top-level `AI-LOCK.md` |
+| [INTENT.md](INTENT.md) | Human | The outcome, current state, constraints and success criteria; read first |
+| [AGENTS.md](AGENTS.md) | Human | Rules for every AI, with brainstorming and code sections |
+| [IDEAS.md](IDEAS.md) | AI or human | Unapproved ideas and options |
+| [TODO.md](TODO.md) | Human | Approved work: NEW → ACTIVE → DONE |
+| [STATUS.md](STATUS.md) | AI | Verified work and evidence |
+| [AI-LOCK.md](AI-LOCK.md) | — | One AI editing at a time across Git worktrees |
+
+To start a project, copy the files you need, fill in `INTENT.md`, and clear the log in `STATUS.md`. For brainstorming, `INTENT.md`, `AGENTS.md` and `IDEAS.md` are enough. Add `TODO.md` and `STATUS.md` for planned work, and `AI-LOCK.md` when several AI sessions share a code repository. In this repository, `INTENT.md` is the blank template; ai-intro's own intent is the line at the top of this README.
 
 ## Using it with different AIs
 
-- **Chat AIs** (ChatGPT, Claude, Gemini on the web): paste `PROMPT.txt`, then the files the AI asks for.
-- **Coding agents:** `AGENTS.md` holds the rules. Codex, Cursor and Copilot read it directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs `"context": {"fileName": ["AGENTS.md"]}` in its settings.json. Tool behaviour changes often, so check each tool's documentation.
-
-## How verification differs by discipline
-
-| Work | Preserve | Verify by |
-| --- | --- | --- |
-| Physical product | Stability, look, useful features | Fit, comfort trials, safety, user feedback |
-| Website or app | Core functions, data, user expectations | Real tasks on real devices, accessibility, not tests alone |
-| Service or process | Compliance, human oversight | Time, errors, customer and staff experience against the baseline |
-| Document | Facts, required disclosures, voice | Reader comprehension and factual accuracy |
-| Research | Separation of evidence from hypothesis | Source quality, reproducibility, conflicting evidence |
+- **Chat AIs** (ChatGPT, Claude, Gemini on the web): paste `AGENTS.md` and your filled-in `INTENT.md` at the start of the conversation.
+- **Coding agents:** Codex, Cursor and Copilot read `AGENTS.md` directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs `"context": {"fileName": ["AGENTS.md"]}` in its settings.json. Tool behaviour changes often, so check each tool's documentation.
 
 ## Claude Code notes
 
