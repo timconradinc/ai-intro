@@ -116,6 +116,32 @@ Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, 
 - **Chat AIs** (ChatGPT, Claude, Gemini on the web): follow [START.md](START.md).
 - **Coding agents:** Codex, Cursor and Copilot read `AGENTS.md` directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs `"context": {"fileName": ["AGENTS.md"]}` in its settings.json. Tool behaviour changes often, so check each tool's documentation.
 
+## Skills for any AI
+
+A skill is a folder with a `SKILL.md` file that teaches an AI a task. Skills run with the AI's full permissions, so read a skill before you install it.
+
+**Find skills.** [skills.sh](https://skills.sh) lists thousands. Use its search box, browse by topic, or open **Official** for skills from the companies that make the tools. Each skill's page shows its install command and a security audit. From a terminal (needs Node.js 22.20 or later):
+
+- `npx skills find playwright`: search.
+- `npx skills add <owner/repo> --list`: see what a collection holds, without installing.
+- `npx skills add <owner/repo> --skill <name> -a claude-code -a codex -a gemini-cli`: install one skill for the AIs you use. Add `-g` to make it available in every project.
+- `npx skills list`, `npx skills update`, `npx skills remove <name>`: manage what you installed.
+
+**Browser checks with Playwright.** Microsoft's skill lets the AI open pages, click and take snapshots:
+
+```sh
+npx skills add microsoft/playwright-cli --skill playwright-cli -a claude-code -a codex -a gemini-cli
+npm install -g @playwright/cli@latest
+```
+
+**Popular skills by AI**
+
+- **Claude Code:** Superpowers and frontend-design (see [Claude Code notes](#claude-code-notes)). Anthropic's document skills (Word, PDF, PowerPoint, Excel): `/plugin marketplace add anthropics/skills`, then `/plugin install document-skills@anthropic-agent-skills`.
+- **Codex:** Superpowers and frontend-design (see [Codex notes](#codex-notes)).
+- **Gemini CLI:** Superpowers: `gemini extensions install https://github.com/obra/superpowers`. Any skill from a Git URL: `gemini skills install <url>`; inside Gemini, `/skills list` shows them. Google replaced Gemini CLI with Antigravity CLI for unpaid and Google One users on 18 June 2026; see [antigravity.google](https://antigravity.google).
+- **Claude website or app:** Settings → Capabilities → turn on **Create and edit files**. Anthropic's example skills are already there on paid plans; turn them on or off under Customize → Skills. To add your own, zip the skill folder and upload it there (on newer layouts: Plugins → Add → Upload plugin).
+- **ChatGPT and Gemini websites:** not covered here.
+
 ## Claude Code notes
 
 Optional tips for Claude Code users; nothing else here depends on them.
@@ -151,10 +177,10 @@ To install one, open Claude Code and type `/plugin`, then follow the menu to fin
 
 From a terminal, the same command is `claude plugin install <name>@anthropic-plugin-directory`. These names were checked on Claude Code 2.1.347; if a name isn't found, use the `/plugin` menu. Restart Claude Code if the new skills don't appear.
 
-More skills are listed at [skills.sh](https://skills.sh). Review any third-party skill or plugin, and what it is allowed to do, before installing it.
+Review any third-party skill or plugin, and what it is allowed to do, before installing it. To find more skills and add the Playwright skill, see [Skills for any AI](#skills-for-any-ai).
 
 - Your own project skills live in `.claude/skills/<name>/SKILL.md` and load only when relevant.
-- Browser checks with Playwright: `claude mcp add -s project playwright -- npx @playwright/mcp@latest`
+- Alternative to the Playwright skill: add Playwright as a browser tool with `claude mcp add -s project playwright -- npx @playwright/mcp@latest`
 
 ## Codex notes
 
@@ -190,4 +216,4 @@ Optional tips for OpenAI's Codex CLI, the counterpart to the Claude Code notes a
 
   Restart Codex, then check that it appears under `/skills`.
 - Your own skills go in `~/.codex/skills/<name>/SKILL.md` (just you) or `.agents/skills/<name>/SKILL.md` in a repository (everyone who works on it). See [OpenAI's skills guide](https://developers.openai.com/codex/skills).
-- Browser checks with Playwright: `codex mcp add playwright -- npx @playwright/mcp@latest`, then `/mcp` to confirm it's connected.
+- Alternative to the Playwright skill (see [Skills for any AI](#skills-for-any-ai)): add Playwright as a browser tool with `codex mcp add playwright -- npx @playwright/mcp@latest`, then `/mcp` to confirm it's connected.
