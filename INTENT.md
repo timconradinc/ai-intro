@@ -1,5 +1,7 @@
 # Intent: [One sentence: the outcome you want and why it matters]
 
+> **How to use this file:** Fill this in before you ask an AI to do anything. Only the `# Intent:` line at the top is required; the sections below help when you have more to say. Replace each bracketed hint with your own words, or delete the section. When your goal changes, change this file first.
+
 The human writes this file; every AI reads it first. Describe a result, not a solution, in plain words. Fill in only the sections that apply, write "unknown" rather than guess, and date each revision.
 
 Example: `# Intent: Make the kitchen chair comfortable for an hour of sitting, without changing its look.`

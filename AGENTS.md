@@ -1,5 +1,7 @@
 # Intent: Guide AI-assisted work while preserving human control
 
+> **How to use this file:** These are the rules every AI follows when it works with you. You don't follow them yourself, but read them once so you know what to expect: the AI asks before acting, proposes before changing anything, and never approves its own work. If you disagree with a rule, edit it; the AI follows your version.
+
 # Agent instructions
 
 Read `INTENT.md` first, then `CONCEPTS.md`. Then read only what the task needs: `TODO.md` (the human's running list), `STATUS.md` (verified work), `AI-LOCK.md` (before editing, when several AI sessions share a repository).

@@ -1,5 +1,7 @@
 # Intent: Record verified work and the current stage without overstating progress
 
+> **How to use this file:** Read this to see what has actually been done and checked. Each log entry says what changed, how it was verified and where to find the change. If an entry doesn't say how it was verified, ask the AI.
+
 ## Current stage
 
 Framework templates are available. No project has been scoped or implemented.
@@ -15,3 +17,4 @@ After each approved piece of work, add an entry: date, what changed, how it was 
 - **2026-12-15:** Intent: Add a top-level intent file that explains how to write the project's intent for every AI to use. Added INTENT.md with writing guidance, an example, fill-in sections and rules for AI agents. Every level's AGENTS.md now reads INTENT.md first; README says to copy it with every level.
 - **2026-12-15:** Intent: Replace PROJECT.md with INTENT.md and streamline to as few non-redundant files as possible. Merged PROJECT.md into INTENT.md; removed the per-level template folders, PROMPT.txt (chat AIs are given AGENTS.md and INTENT.md instead) and the Claude-only brand skill (brand is covered by INTENT.md constraints and AGENTS.md rule 9). AGENTS.md now holds the brainstorming and code rules as sections. All files are at the top level: 7 in total, none duplicated. https://github.com/timconradinc/ai-intro/pull/6
 - **2026-12-15:** Intent: Rename IDEAS.md to CONCEPTS.md for longer-running concepts that are always improved and carry more weight; keep TODO.md for things the human looks at and remembers while the AI works. CONCEPTS.md describes concepts as never finished, keeps the original wording, and adds current thinking, open questions, related TODO items and a dated history. AGENTS.md now reads CONCEPTS.md right after INTENT.md, weighs every proposal against it, and improves any concept the work touches. TODO.md is unchanged.
+- **2026-12-15:** Intent: Make every Markdown file human readable and human usable. Added a "How to use this file" note under the Intent line of AGENTS.md, INTENT.md, CONCEPTS.md, TODO.md, STATUS.md and AI-LOCK.md, and replaced the README's setup paragraph with five quick-start steps. Rules and templates are unchanged. https://github.com/timconradinc/ai-intro/pull/7

@@ -1,5 +1,7 @@
 # Intent: Develop long-running concepts that shape the project
 
+> **How to use this file:** Write down any big idea here as soon as you have it; a few sentences is enough. Copy the block under "[Concept name]" for each new concept. Come back and add to it whenever your thinking changes, and the AI will do the same. When you want to act on part of a concept, add that part to `TODO.md`.
+
 A concept is a bigger, longer-lived idea than a TODO item: a direction, a principle or a possibility worth growing. Concepts are never finished. Whoever touches one, human or AI, leaves it clearer than they found it. A concept is not approval to act; when the human decides to act on part of one, it becomes a TODO item.
 
 ## [Concept name]
