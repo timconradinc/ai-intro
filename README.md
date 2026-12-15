@@ -36,14 +36,12 @@ Pick the path that fits you.
 
 ## Files
 
-| File | Who writes it | Role |
-| --- | --- | --- |
-| [INTENT.md](INTENT.md) | Human | The outcome, current state, constraints and success criteria; read first |
-| [AGENTS.md](AGENTS.md) | Human | Rules for every AI, with brainstorming and code sections |
-| [CONCEPTS.md](CONCEPTS.md) | AI or human | Long-running concepts, improved over time; weighed in every proposal |
-| [TODO.md](TODO.md) | Human | Things to look at or remember while the AI works; approved work moves NEW → ACTIVE → DONE |
-| [STATUS.md](STATUS.md) | AI | Verified work and evidence |
-| [AI-LOCK.md](AI-LOCK.md) | — | One AI editing at a time across Git worktrees |
+- [INTENT.md](INTENT.md) (you write it): the outcome you want, the current state, constraints and success criteria. Every AI reads it first.
+- [AGENTS.md](AGENTS.md) (you own it): the rules every AI follows, with sections for brainstorming and code.
+- [CONCEPTS.md](CONCEPTS.md) (you and the AI): long-running concepts, improved over time and weighed in every proposal.
+- [TODO.md](TODO.md) (you write it): things to look at or remember while the AI works. Approved work moves NEW → ACTIVE → DONE.
+- [STATUS.md](STATUS.md) (the AI writes it): verified work and its evidence.
+- [AI-LOCK.md](AI-LOCK.md) (code only): lets one AI edit at a time when several share a repository.
 
 Only brainstorming? `INTENT.md`, `AGENTS.md` and `CONCEPTS.md` are enough. Every file starts with a short "How to use this file" note. In this repository, `INTENT.md` is a blank template; ai-intro's own intent is the line at the top of this README.
 
