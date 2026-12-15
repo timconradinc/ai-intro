@@ -12,12 +12,12 @@ A minimal starting structure for working with any AI, from brainstorming to code
 | --- | --- | --- |
 | [INTENT.md](INTENT.md) | Human | The outcome, current state, constraints and success criteria; read first |
 | [AGENTS.md](AGENTS.md) | Human | Rules for every AI, with brainstorming and code sections |
-| [IDEAS.md](IDEAS.md) | AI or human | Unapproved ideas and options |
-| [TODO.md](TODO.md) | Human | Approved work: NEW → ACTIVE → DONE |
+| [CONCEPTS.md](CONCEPTS.md) | AI or human | Long-running concepts, improved over time; weighed in every proposal |
+| [TODO.md](TODO.md) | Human | Things to look at or remember while the AI works; approved work moves NEW → ACTIVE → DONE |
 | [STATUS.md](STATUS.md) | AI | Verified work and evidence |
 | [AI-LOCK.md](AI-LOCK.md) | — | One AI editing at a time across Git worktrees |
 
-To start a project, copy the files you need, fill in `INTENT.md`, and clear the log in `STATUS.md`. For brainstorming, `INTENT.md`, `AGENTS.md` and `IDEAS.md` are enough. Add `TODO.md` and `STATUS.md` for planned work, and `AI-LOCK.md` when several AI sessions share a code repository. In this repository, `INTENT.md` is the blank template; ai-intro's own intent is the line at the top of this README.
+To start a project, copy the files you need, fill in `INTENT.md`, and clear the log in `STATUS.md`. For brainstorming, `INTENT.md`, `AGENTS.md` and `CONCEPTS.md` are enough. Add `TODO.md` and `STATUS.md` for planned work, and `AI-LOCK.md` when several AI sessions share a code repository. In this repository, `INTENT.md` is the blank template; ai-intro's own intent is the line at the top of this README.
 
 ## Using it with different AIs
 
