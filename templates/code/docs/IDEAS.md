@@ -1,4 +1,4 @@
-# Intent: Explore possible improvements without treating suggestions as approved work
+# Intent: Collect ideas without treating them as approved work
 
 **Nothing here is authorized.** When the human approves an item, record the decision and add it to `TODO.md`.
 
