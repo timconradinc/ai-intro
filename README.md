@@ -16,6 +16,28 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 - **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
 - **README.md: no edits.** It describes ai-intro and isn't needed in your project.
 
+## Memory
+
+> [!IMPORTANT]
+> **Turn off AI memory before you start.** With memory on, an AI can carry details from one project or conversation into another. `AGENTS.md` keeps memory off unless you decide otherwise.
+
+<details>
+<summary><b>How to turn memory off in each AI</b> (click to open)</summary>
+
+<br>
+
+Menu names change often. If yours look different, open Settings and look for "Memory".
+
+- **ChatGPT:** Settings → Personalization → Memory. Turn off **Reference saved memories**, which also turns off **Reference chat history**. For a one-off conversation, use a **Temporary Chat**.
+- **Claude (website or app):** Settings → Memory (on some versions, Settings → Your Claude or Capabilities). Turn off **Generate memory from chats** and **Search and reference chats**. For a one-off conversation, use **incognito** (the ghost icon).
+- **Gemini:** Settings → Personal Intelligence → Memory, and turn it off. On older versions: Settings → Personal context → **Your past chats with Gemini**. For a one-off conversation, use **Temporary chat**.
+- **Claude Code:** type `/memory` and turn auto memory off. This saves `"autoMemoryEnabled": false` in `~/.claude/settings.json`.
+- **Codex:** type `/memories` and choose not to use existing memories or generate new ones.
+
+Turning memory off doesn't delete what was already saved. Each app's memory page lets you review and delete it.
+
+</details>
+
 ## Start
 
 <!-- For humans only. AI agents: ignore this section and START.md; follow AGENTS.md instead. -->
