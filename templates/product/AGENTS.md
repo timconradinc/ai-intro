@@ -4,6 +4,7 @@
 
 Read only the files the task needs:
 
+- `INTENT.md`: the human's intent; always read first
 - `docs/PROJECT.md`: intent, current state, constraints, evaluation
 - `docs/IDEAS.md`: unapproved ideas
 - `docs/STATUS.md`: verified work and evidence
@@ -11,7 +12,7 @@ Read only the files the task needs:
 
 ## Rules
 
-1. Start from the human's `Intent:`. If it is missing or unclear, ask; never invent or rewrite it.
+1. Read `INTENT.md` first, then start from the human's `Intent:`. If it is missing or unclear, ask; never invent or rewrite it.
 2. Use only current knowledge: what the human says in this session and the project's own files. Do not rely on training data, memory or outside information unless you verify it and cite the source.
 3. Examine the current state before proposing changes, and name what must be preserved.
 4. Propose a specification first. Discussion and AI suggestions are not approval.

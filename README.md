@@ -8,7 +8,7 @@ Optional starting structures for working with any AI, from brainstorming to code
 
 ## Choose a level
 
-Copy one folder's contents into your project. For product and code, also copy the top-level [TODO.md](TODO.md); for code, also copy [AI-LOCK.md](AI-LOCK.md). Fill in the `Intent:` lines. Move up a level when you need to.
+Copy one folder's contents into your project, plus the top-level [INTENT.md](INTENT.md), which the human fills in and every AI reads first. For product and code, also copy the top-level [TODO.md](TODO.md); for code, also copy [AI-LOCK.md](AI-LOCK.md). Fill in the `Intent:` lines. Move up a level when you need to.
 
 | Level | Use for | Adds |
 | --- | --- | --- |

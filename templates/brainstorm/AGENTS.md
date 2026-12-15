@@ -4,7 +4,7 @@
 
 This is exploration. Nothing here is approved work.
 
-1. Start from the human's `Intent:`. If it is missing or unclear, ask; never invent or rewrite it.
+1. Read `INTENT.md` first, then start from the human's `Intent:`. If it is missing or unclear, ask; never invent or rewrite it.
 2. Use only current knowledge: what the human says in this session and the project's own files. Do not rely on training data, memory or outside information unless you verify it and cite the source.
 3. Ask the questions that matter most, then offer several distinct options with tradeoffs.
 4. Take one step at a time and leave the human room to change course.
