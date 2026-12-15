@@ -64,6 +64,27 @@ Only brainstorming? `INTENT.md`, `AGENTS.md` and `CONCEPTS.md` are enough. In th
 
 ## Claude Code notes
 
-- Browser checks: `claude mcp add -s project playwright -- npx @playwright/mcp@latest`
-- Skills live in `.claude/skills/<name>/SKILL.md` and load only when relevant. Review third-party skills before installing them.
-- Useful commands: `/model`, `/effort`, `/context`, `/compact`, `/memory`, `/permissions` (Shift-Tab cycles modes), `/statusline`, `/usage`.
+Optional tips for Claude Code users; nothing else here depends on them.
+
+**Commands**
+
+- `/model`: switch models.
+- `/effort`: set how much reasoning effort Claude uses.
+- `/context`: see how much of the context window is in use.
+- `/compact`: summarize the conversation so far and drop the older detail, freeing up context. Try it at around 30% usage; that is a preference, not a rule.
+- `/memory`: review memory settings. Turn auto memory off so details from one project don't leak into another (see "Memory is opt-in" in `AGENTS.md`).
+- `/usage`: show your usage.
+- `/permissions`: set what Claude may do without asking. **Shift-Tab** cycles through the permission modes.
+- `/statusline`: set up the status line. For a context gauge, type:
+
+  ```text
+  /statusline please show a context usage bar with a percentage
+  ```
+
+**Skills and plugins**
+
+- **Superpowers** is a plugin of skills. Its brainstorming skill helps you explore an idea before anything is built. It's optional: `AGENTS.md` works without it.
+- **frontend-design** is a plugin for designing user interfaces.
+- Install plugins with `/plugin`, and find more skills at [skills.sh](https://skills.sh). Review third-party skills and plugins, and what they are allowed to do, before installing them.
+- Your own project skills live in `.claude/skills/<name>/SKILL.md` and load only when relevant.
+- Browser checks with Playwright: `claude mcp add -s project playwright -- npx @playwright/mcp@latest`
