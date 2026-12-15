@@ -12,36 +12,23 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 - **[TODO.md](TODO.md): you add items** under NEW, a few words each. The AI moves items to ACTIVE and DONE only once you approve the work.
 - **[AGENTS.md](AGENTS.md): optional.** Edit any rule you disagree with; the AI follows your version.
 - **[STATUS.md](STATUS.md): the AI writes it.** You only delete the old log entries when you start, then read it to see what is really done.
+- **[START.md](START.md): no edits.** Steps for starting each session, by kind of AI app.
 - **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
 - **README.md: no edits.** It describes ai-intro and isn't needed in your project.
 
 ## Quick start
 
-Pick the path that fits you.
+Do this once per project:
 
-### Path 1: Chat only (no Git or coding tools)
-
-1. **Download** [ai-intro as a ZIP file](https://github.com/timconradinc/ai-intro/archive/refs/heads/main.zip) and unzip it; you get a folder named `ai-intro-main`. No account is needed.
-2. **Write your intent.** Right-click `INTENT.md` and open it with TextEdit (Mac) or Notepad (Windows). Replace the bracketed text on the first line with one sentence about what you want, and save.
-3. **Start a chat** with any AI. Attach `AGENTS.md`, `INTENT.md`, `TODO.md` and `STATUS.md`, then copy this in with the copy button:
-
-   ```text
-   Follow AGENTS.md and treat these files as my project files.
-   Start STATUS.md with an empty log.
-   After changing TODO.md or STATUS.md, end your reply with the whole updated file.
-   ```
-4. **Save as you go.** Before closing the chat, copy each updated file back into your folder. Next time, attach the latest versions.
-
-### Path 2: Working with the files (Git or a coding agent)
-
-1. **Clone:**
+1. **Get the files.** [Download them as a ZIP file](https://github.com/timconradinc/ai-intro/archive/refs/heads/main.zip) and unzip it (no account needed), or clone them:
 
    ```sh
    git clone https://github.com/timconradinc/ai-intro.git my-project
    ```
-2. **Write your intent** in `INTENT.md`, and delete the old entries under "Log" in `STATUS.md`.
-3. **Start your coding agent** in the folder. It reads `AGENTS.md` by itself; see [Using it with different AIs](#using-it-with-different-ais).
-4. **Work together.** Jot things to remember in `TODO.md`, and check `STATUS.md` to see what is really done. Use `AI-LOCK.md` when several AI sessions share the repository.
+2. **Write your intent.** Right-click `INTENT.md` and open it with TextEdit (Mac) or Notepad (Windows). Replace the bracketed text on the first line with one sentence about what you want, and save.
+3. **Clear the old log.** In `STATUS.md`, delete the entries under "Log"; they are ai-intro's own history.
+
+Then, every time you work with an AI, open [START.md](START.md) and pick the kind of app you use.
 
 ## How it works
 
@@ -51,7 +38,7 @@ Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, 
 
 ## Using it with different AIs
 
-- **Chat AIs** (ChatGPT, Claude, Gemini on the web): follow [Path 1](#path-1-chat-only-no-git-or-coding-tools).
+- **Chat AIs** (ChatGPT, Claude, Gemini on the web): follow [START.md](START.md).
 - **Coding agents:** Codex, Cursor and Copilot read `AGENTS.md` directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs `"context": {"fileName": ["AGENTS.md"]}` in its settings.json. Tool behaviour changes often, so check each tool's documentation.
 
 ## Claude Code notes
