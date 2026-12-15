@@ -1,31 +1,11 @@
 # Intent: Record verified work and the current stage without overstating progress
 
-# Project status
-
 ## Current stage
 
-Framework templates are available. No discipline-specific project has been scoped or implemented.
+Framework templates are available. No project has been scoped or implemented.
 
-## Completed work
+## Log
 
-[Record verified deliverables and traceable links; do not infer completion from an AI response.]
+After each approved piece of work, add an entry: date, what changed, how it was verified, the result, open issues, and a link to the commit or change record. Never infer completion from an AI response alone.
 
-## In progress
-
-[Authorized, active work only.]
-
-## Evaluation results
-
-[Observed outcomes, tests, user feedback, measurements, comparisons, and limitations.]
-
-## Open questions and blockers
-
-[Unresolved decisions and missing evidence.]
-
-## Next review point
-
-[What human feedback or evidence is required before another change.]
-
-## Update instructions
-
-After each approved, completed piece of work, record the change, date, verification method, result, and link to its commit, document version, issue, or physical change record. Align DONE entries in TODO.md with verified work.
+- **2026-12-14:** Intent: Explain the AI lock more fully and cut words and files to the minimum. Cut 16 files to 9 and ~4,000 words to ~1,800. Merged the docs/ templates into PROJECT.md, the workflow examples and Claude Code notes into README, and removed duplicated rules. AI-LOCK.md now covers how the lock works, checking, stale locks and limits. Verified: no dangling file references; lock acquire, contention across worktrees, check, wrong-session release refusal, owner release and stale cleanup tested in a scratch repo. Branch `streamline-docs-and-lock`, uncommitted.

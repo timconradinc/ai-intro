@@ -1,11 +1,9 @@
 # Intent: List of things to improve
 
-Track only items supplied by the user. The user adds items to NEW. Move an item to ACTIVE when work starts, and to DONE when implemented. Include a link to the commit or pull request for each completed item. Do not add AI-generated suggestions to this list unless the user explicitly requests them.
+Only the human adds items. Adding an item to NEW does not authorize work on it. Move an item to ACTIVE when authorized work starts, and to DONE once verified, with a link to the change.
 
-## TODO
+## NEW
 
-### NEW
-
-### ACTIVE
+## ACTIVE
 
 ## DONE
