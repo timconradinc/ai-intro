@@ -25,6 +25,7 @@ Use the same core workflow for a software application, a physical product, a web
 | File | Role |
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Short agent entry point and global operating rules |
+| [AI-LOCK.md](AI-LOCK.md) | Copyable instructions for letting one AI edit at a time across linked Git worktrees |
 | [PROMPT_OUTLINE.txt](PROMPT_OUTLINE.txt) | Reusable prompt to request a specification before action |
 | [TODO.md](TODO.md) | Human-authorized NEW → ACTIVE → DONE work |
 | [docs/intent.md](docs/intent.md) | Desired result, problem, success criteria, and boundaries |
