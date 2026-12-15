@@ -51,9 +51,12 @@ rm "$lock/owner" && rmdir "$lock"
 
 ## Stale locks
 
-A lock never expires. A crashed or abandoned session leaves its lock in place, and every other session stays read-only. Only a human may declare a lock abandoned. After checking that the session in the owner file is no longer running, the human removes the lock:
+A lock never expires. A crashed or abandoned session leaves its lock in place, and every other session stays read-only. Only a human may declare a lock abandoned. Read the owner file, confirm that its session is no longer running, then copy that session ID into `stale`. The command removes the lock only if the same session still owns it, so a lock another session took in the meantime survives.
 
 ```sh
 lock="$(git rev-parse --path-format=absolute --git-common-dir)/agent-lock"
-rm -f "$lock/owner" && rmdir "$lock"
+stale="SESSION_ID_FROM_OWNER_FILE"
+grep -Fxq "session: $stale" "$lock/owner" && rm "$lock/owner" && rmdir "$lock"
 ```
+
+If an interrupted acquisition left the directory without an owner file, run `rmdir "$lock"` instead. It fails, safely, if an owner file has appeared since you looked.

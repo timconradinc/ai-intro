@@ -18,7 +18,7 @@ In a copied project, replace placeholders with that project's real purpose. Read
 4. Put suggestions in `docs/IMPROVEMENTS.md`. Only the human adds or approves `TODO.md` items.
 5. Move tasks NEW → ACTIVE → DONE. Mark DONE only after checks pass, with evidence and a traceable link.
 6. After approved work, update `docs/STATUS.md`: what changed, how it was verified, open issues, link.
-7. Label each statement as an observation, assumption, suggestion, decision or completed work.
+7. Distinguish observations, evidence, assumptions, suggestions, decisions and completed work.
 8. Respect the project's safety, accessibility, privacy, brand, legal, material and budget limits. Not every project is code.
 9. Verify against the intent. Making a change does not prove it succeeded.
 
