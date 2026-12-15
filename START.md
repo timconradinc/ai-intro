@@ -35,7 +35,7 @@ After changing TODO.md or STATUS.md, end your reply with the whole updated file.
 <summary><b>A terminal</b>: Claude Code, Codex CLI or Gemini CLI</summary>
 
 1. Open a terminal in your project folder.
-2. Start the agent: `claude`, `codex` or `gemini`. Gemini CLI needs a setting first; see "Using it with different AIs" in the README.
+2. Start the agent: `claude`, `codex` or `gemini`. Gemini CLI needs a setting first; see [ai-notes/gemini-cli.md](ai-notes/gemini-cli.md).
 3. Say what you want to work on. The agent reads `AGENTS.md` and updates the files itself, so you don't need the message above.
 4. Check `TODO.md` and `STATUS.md` afterwards, and commit the changes if you use Git.
 
