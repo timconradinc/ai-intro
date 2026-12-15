@@ -1,33 +1,29 @@
 # Intent: [One sentence: the outcome you want and why it matters]
 
-The human writes this file. Every AI reads it before any other project file and works toward it.
-
-## How to write it
-
-Use plain words and describe a result, not a solution. A few lines is enough. Revise it whenever your thinking changes, and date the change.
+The human writes this file; every AI reads it first. Describe a result, not a solution, in plain words. Fill in only the sections that apply, write "unknown" rather than guess, and date each revision.
 
 Example: `# Intent: Make the kitchen chair comfortable for an hour of sitting, without changing its look.`
 
 ## Outcome
 
-[What will be true when this is done]
+[What will be true when this is done, for whom, and why it matters]
 
-## For whom
+## Current state
 
-[Who uses it or benefits]
+[What exists today, or "new". Evidence with dates and links. What works and must be preserved. Known problems, kept apart from assumptions.]
 
-## Why
+## Constraints
 
-[The problem or opportunity]
+[What must not change; budget, time, materials, tools, technology, brand; safety, legal, privacy and accessibility obligations.]
 
 ## Done when
 
-[One to three signs you can observe or measure]
+[One to three signs you can observe or measure, and how to check them: tests and real use for software; fit and safety for objects; time and feedback for services; comprehension for writing; sources for research.]
 
 ## Not this
 
-[What is out of scope or must not change]
+[What is out of scope]
 
-## For AI agents
+## Open questions
 
-Read this first. Quote the intent; do not paraphrase, extend or replace it. If it is blank, vague or conflicts with a request, ask the human. Suggest changes to the human, but never edit this file without explicit approval.
+[Decisions only the human can make]
