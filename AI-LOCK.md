@@ -1,5 +1,7 @@
 # Intent: Let one AI edit at a time across linked Git worktrees
 
+> **How to use this file:** You need this only when several AI sessions work on the same code repository at the same time. Paste the quoted instruction below into each AI, and they will take turns. You never run the commands yourself, except to clear a lock left behind by a crashed session (see "Stale locks" at the end).
+
 ## Give this instruction to each AI
 
 > Read AI-LOCK.md before editing. Acquire the shared lock before changing files, building or committing. If another session holds it, stay read-only and retry later. Release only your own lock when finished. Never clear another session's lock.
