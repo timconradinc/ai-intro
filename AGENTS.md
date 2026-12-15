@@ -4,7 +4,7 @@
 
 # Agent instructions
 
-Read `INTENT.md` first. Then read only what the task needs: `TODO.md` (the human's running list), `STATUS.md` (verified work), `AI-LOCK.md` (before editing, when several AI sessions share a repository).
+Ignore the Start section of `README.md` and `START.md`; they are notes for humans. Read `INTENT.md` first. Then read only what the task needs: `TODO.md` (the human's running list), `STATUS.md` (verified work), `AI-LOCK.md` (before editing, when several AI sessions share a repository).
 
 ## Every project
 
