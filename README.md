@@ -135,7 +135,9 @@ npx skills add microsoft/playwright-cli --skill playwright-cli -a claude-code -a
 npm install -g @playwright/cli@latest
 ```
 
-**Popular skills by AI.** Each AI installs its own favourites differently, such as the Superpowers brainstorming skill. See [ai-notes](ai-notes/):
+## Popular skills by AI
+
+Each AI installs its own favourites differently, such as the Superpowers brainstorming skill. See [ai-notes](ai-notes/):
 
 - [Claude Code](ai-notes/claude-code.md): commands, Superpowers, frontend-design, Anthropic's document skills.
 - [Codex](ai-notes/codex.md): commands, Superpowers, frontend-design.
