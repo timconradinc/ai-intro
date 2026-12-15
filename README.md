@@ -15,7 +15,10 @@ Pick the path that fits you.
 3. **Start a chat** with any AI. Attach `AGENTS.md`, `INTENT.md`, `CONCEPTS.md`, `TODO.md` and `STATUS.md`, then copy this in with the copy button:
 
    ```text
-   Follow AGENTS.md and treat these as my project's files. Start STATUS.md with an empty log. Whenever you change CONCEPTS.md, TODO.md or STATUS.md, show the complete updated file at the end of your reply.
+   Follow AGENTS.md and treat these as my project's files.
+   Start STATUS.md with an empty log.
+   Whenever you change CONCEPTS.md, TODO.md or STATUS.md,
+   show the complete updated file at the end of your reply.
    ```
 4. **Save as you go.** Before closing the chat, copy each updated file back into your folder. Next time, attach the latest versions.
 
