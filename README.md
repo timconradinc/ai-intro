@@ -16,12 +16,15 @@ Pick the path that fits you.
 
    ```text
    Follow AGENTS.md.
-   Treat these as my project files.
-   Start STATUS.md with an empty log.
-   When you change CONCEPTS.md,
-   TODO.md or STATUS.md, show the
-   whole updated file at the end
-   of your reply.
+   Treat these files as
+   my project files.
+   Start STATUS.md with
+   an empty log.
+   When you change
+   CONCEPTS.md, TODO.md
+   or STATUS.md, show the
+   whole updated file at
+   the end of your reply.
    ```
 4. **Save as you go.** Before closing the chat, copy each updated file back into your folder. Next time, attach the latest versions.
 
