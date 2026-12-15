@@ -4,6 +4,18 @@
 
 A few plain-text files that help you work with any AI, from brainstorming to code, while you stay in charge. Adapted from [Ed Donner's Accountable project](https://github.com/ed-donner/accountable/tree/main/docs).
 
+## What you edit
+
+Text in [square brackets] is a placeholder: replace it with your own words, or delete it. Each file opens with a "How to use this file" note, which you can keep or delete.
+
+- **[INTENT.md](INTENT.md): you fill it in.** Replace the first line with your goal; the other sections are optional. The AI never edits it without your approval.
+- **[TODO.md](TODO.md): you add items** under NEW, a few words each. The AI moves items to ACTIVE and DONE only once you approve the work.
+- **[CONCEPTS.md](CONCEPTS.md): you and the AI both add.** Copy the concept block for each big idea. The AI adds below your words but never rewrites them.
+- **[AGENTS.md](AGENTS.md): optional.** Edit any rule you disagree with; the AI follows your version.
+- **[STATUS.md](STATUS.md): the AI writes it.** You only delete the old log entries when you start, then read it to see what is really done.
+- **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
+- **README.md: no edits.** It describes ai-intro and isn't needed in your project.
+
 ## Quick start
 
 Pick the path that fits you.
@@ -43,16 +55,7 @@ Pick the path that fits you.
 
 **Intent → Examine → Specify → Approve → Execute → Verify → Learn.** The human states the outcome. The AI examines what exists, proposes options and success criteria, and waits for approval. It makes a small change, verifies it against the intent, and records the result. AI suggestions are proposals, never approvals.
 
-## Files
-
-- [INTENT.md](INTENT.md) (you write it): the outcome you want, the current state, constraints and success criteria. Every AI reads it first.
-- [AGENTS.md](AGENTS.md) (you own it): the rules every AI follows, with sections for brainstorming and code.
-- [CONCEPTS.md](CONCEPTS.md) (you and the AI): long-running concepts, improved over time and weighed in every proposal.
-- [TODO.md](TODO.md) (you write it): things to look at or remember while the AI works. Approved work moves NEW → ACTIVE → DONE.
-- [STATUS.md](STATUS.md) (the AI writes it): verified work and its evidence.
-- [AI-LOCK.md](AI-LOCK.md) (code only): lets one AI edit at a time when several share a repository.
-
-Only brainstorming? `INTENT.md`, `AGENTS.md` and `CONCEPTS.md` are enough. Every file starts with a short "How to use this file" note. In this repository, `INTENT.md` is a blank template; ai-intro's own intent is the line at the top of this README.
+Only brainstorming? `INTENT.md`, `AGENTS.md` and `CONCEPTS.md` are enough. In this repository, `INTENT.md` is a blank template; ai-intro's own intent is the line at the top of this README.
 
 ## Using it with different AIs
 
