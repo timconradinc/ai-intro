@@ -2,7 +2,7 @@
 
 > **How to use this file:** Come back here whenever you start a new session. Click the kind of AI app you use to open its steps. You don't need to edit this file.
 
-Each time, you'll give the AI this message. Use the copy button:
+With a website or chat app, give the AI this message each time. Use the copy button:
 
 ```text
 Follow AGENTS.md and treat these files as my project files.
