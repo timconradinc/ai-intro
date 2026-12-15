@@ -13,4 +13,4 @@ Do not make changes yet. First:
 5. List your assumptions, uncertainties and the decisions you need from me.
 6. Wait for my explicit approval.
 
-Put your own ideas in docs/IMPROVEMENTS.md, not in TODO.md.
+Put your own ideas in docs/IDEAS.md, not in TODO.md.

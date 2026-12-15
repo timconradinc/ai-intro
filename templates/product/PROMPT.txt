@@ -1,0 +1,16 @@
+# Intent: [State the human's goal]
+
+Work type: [Create | Examine | Improve | Research]
+Description: [What exists, what should change, for whom, and why]
+Evidence: [Files, links, observations, measurements, earlier attempts]
+Constraints: [What must not change; time, budget, materials, tools, risks]
+
+Do not make changes yet. First:
+1. Restate my intent without changing it.
+2. Examine the current state and name what must be preserved.
+3. Propose a specification and alternatives, with tradeoffs.
+4. Define success criteria and how to verify them.
+5. List your assumptions, uncertainties and the decisions you need from me.
+6. Wait for my explicit approval.
+
+Put your own ideas in docs/IDEAS.md, not in TODO.md.
