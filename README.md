@@ -14,6 +14,7 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 - **[STATUS.md](STATUS.md): the AI writes it.** You only delete the old log entries when you start, then read it to see what is really done.
 - **[START.md](START.md): no edits.** Steps for starting each session, by kind of AI app.
 - **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
+- **[ai-notes/](ai-notes/): no edits, optional.** Tips for each AI app; leave the folder out of your project if you like.
 - **README.md: no edits.** It describes ai-intro and isn't needed in your project.
 
 ## Memory
@@ -72,7 +73,7 @@ These notes explain each step in more detail than [START.md](START.md). AI agent
 **In a terminal (Claude Code, Codex CLI or Gemini CLI)**
 
 1. Open a terminal and go to your project folder, for example `cd ~/my-project`.
-2. Start the agent by typing `claude`, `codex` or `gemini`. The first time, it asks you to sign in. Gemini CLI also needs the setting in [Using it with different AIs](#using-it-with-different-ais).
+2. Start the agent by typing `claude`, `codex` or `gemini`. The first time, it asks you to sign in. Gemini CLI also needs the setting in [ai-notes/gemini-cli.md](ai-notes/gemini-cli.md).
 3. Say what you want to work on. The agent reads `AGENTS.md` and `INTENT.md` itself, so you don't need the START.md message.
 4. It asks permission before running commands or changing files. Read each request; approve only what matches what you agreed.
 5. Afterwards, open `TODO.md` and `STATUS.md` to see what changed. If you use Git, commit the changes so you can go back if needed.
@@ -114,80 +115,30 @@ Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, 
 ## Using it with different AIs
 
 - **Chat AIs** (ChatGPT, Claude, Gemini on the web): follow [START.md](START.md).
-- **Coding agents:** Codex, Cursor and Copilot read `AGENTS.md` directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs `"context": {"fileName": ["AGENTS.md"]}` in its settings.json. Tool behaviour changes often, so check each tool's documentation.
+- **Coding agents:** Codex, Cursor and Copilot read `AGENTS.md` directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs a setting first; see [ai-notes/gemini-cli.md](ai-notes/gemini-cli.md). Tips for each AI are in [ai-notes](ai-notes/). Tool behaviour changes often, so check each tool's documentation.
 
-## Claude Code notes
+## Skills for any AI
 
-Optional tips for Claude Code users; nothing else here depends on them.
+A skill is a folder with a `SKILL.md` file that teaches an AI a task. Skills run with the AI's full permissions, so read a skill before you install it.
 
-**Commands**
+**Find skills.** [skills.sh](https://skills.sh) lists thousands. Use its search box, browse by topic, or open **Official** for skills from the companies that make the tools. Each skill's page shows its install command and a security audit. From a terminal (needs Node.js 22.20 or later):
 
-- `/model`: switch models.
-- `/effort`: set how much reasoning effort Claude uses.
-- `/context`: see how much of the context window is in use.
-- `/compact`: summarize the conversation so far and drop the older detail, freeing up context. Try it at around 30% usage; that is a preference, not a rule.
-- `/memory`: review memory settings. Turn auto memory off so details from one project don't leak into another (see "Memory is opt-in" in `AGENTS.md`).
-- `/usage`: show your usage.
-- `/permissions`: set what Claude may do without asking. **Shift-Tab** cycles through the permission modes.
-- `/statusline`: set up the status line. For a context gauge, type:
+- `npx skills find playwright`: search.
+- `npx skills add <owner/repo> --list`: see what a collection holds, without installing.
+- `npx skills add <owner/repo> --skill <name> -a claude-code -a codex -a gemini-cli`: install one skill for the AIs you use. Add `-g` to make it available in every project.
+- `npx skills list`, `npx skills update`, `npx skills remove <name>`: manage what you installed.
 
-  ```text
-  /statusline please show a context usage bar with a percentage
-  ```
+**Browser checks with Playwright.** Microsoft's skill lets the AI open pages, click and take snapshots:
 
-**Skills and plugins (Claude Code only)**
-
-These are add-ons for Claude Code, Anthropic's coding tool. Other AIs don't use them, and `AGENTS.md` works without them.
-
-- **Superpowers:** a third-party collection of skills, from [github.com/obra/superpowers](https://github.com/obra/superpowers). Its brainstorming skill helps you explore an idea before anything is built; Claude uses it when you ask to brainstorm.
-- **frontend-design:** Anthropic's plugin for designing user interfaces.
-
-To install one, open Claude Code and type `/plugin`, then follow the menu to find the plugin by name. Or type the install command directly:
-
-```text
-/plugin install superpowers@anthropic-plugin-directory
-/plugin install frontend-design@anthropic-plugin-directory
+```sh
+npx skills add microsoft/playwright-cli --skill playwright-cli -a claude-code -a codex -a gemini-cli
+npm install -g @playwright/cli@latest
 ```
 
-From a terminal, the same command is `claude plugin install <name>@anthropic-plugin-directory`. These names were checked on Claude Code 2.1.347; if a name isn't found, use the `/plugin` menu. Restart Claude Code if the new skills don't appear.
+**Popular skills by AI.** Each AI installs its own favourites differently, such as the Superpowers brainstorming skill. See [ai-notes](ai-notes/):
 
-More skills are listed at [skills.sh](https://skills.sh). Review any third-party skill or plugin, and what it is allowed to do, before installing it.
-
-- Your own project skills live in `.claude/skills/<name>/SKILL.md` and load only when relevant.
-- Browser checks with Playwright: `claude mcp add -s project playwright -- npx @playwright/mcp@latest`
-
-## Codex notes
-
-Optional tips for OpenAI's Codex CLI, the counterpart to the Claude Code notes above. Codex reads `AGENTS.md` by itself, so you don't need `/init`, which creates a new `AGENTS.md` scaffold. Checked against Codex CLI 0.177.4 and [OpenAI's slash command list](https://developers.openai.com/codex/cli/slash-commands).
-
-**Commands** (Claude Code equivalent in brackets)
-
-- `/model`: choose the model and its reasoning effort (`/model` and `/effort`).
-- `/status`: show session settings and token usage (`/context`).
-- `/compact`: summarize the conversation to free up context (`/compact`).
-- `/memories`: turn memory on or off. Keep it off unless you need it (`/memory`; see "Memory is opt-in" in `AGENTS.md`).
-- `/usage`: show your account usage (`/usage`).
-- `/permissions`: set what Codex may do without asking (`/permissions`).
-- `/plan`: have Codex propose a plan before it changes anything, which matches rule 4 in `AGENTS.md`.
-- `/statusline`: pick the footer items from a menu. Choose the context item for a usage gauge (`/statusline`).
-- `/import`: bring over your Claude Code setup, projects and chats, if you already use Claude Code.
-
-**Skills and plugins (Codex only)**
-
-- **Superpowers** is also in Codex's official plugin marketplace, with the same brainstorming skill. In Codex, type `/plugins` and search for `superpowers`. From a terminal:
-
-  ```sh
-  codex plugin add superpowers@openai-curated
-  ```
-
-- **frontend-design** has no Codex plugin, but Codex skills use the same `SKILL.md` format, so you can copy Anthropic's skill (Apache 2.0 license) into your personal skills folder:
-
-  ```sh
-  mkdir -p ~/.codex/skills/frontend-design && cd ~/.codex/skills/frontend-design
-  base=https://raw.githubusercontent.com/anthropics/claude-plugins-official/main/plugins/frontend-design/skills/frontend-design
-  curl -fLO "$base/SKILL.md" && curl -fLO "$base/LICENSE.txt"
-  ```
-
-  Restart Codex, then check that it appears under `/skills`.
-- Your own skills go in `~/.codex/skills/<name>/SKILL.md` (just you) or `.agents/skills/<name>/SKILL.md` in a repository (everyone who works on it). See [OpenAI's skills guide](https://developers.openai.com/codex/skills).
-- Browser checks with Playwright: `codex mcp add playwright -- npx @playwright/mcp@latest`, then `/mcp` to confirm it's connected.
+- [Claude Code](ai-notes/claude-code.md): commands, Superpowers, frontend-design, Anthropic's document skills.
+- [Codex](ai-notes/codex.md): commands, Superpowers, frontend-design.
+- [Gemini CLI](ai-notes/gemini-cli.md): reading AGENTS.md, Superpowers, skills.
+- [Claude website or app](ai-notes/claude-website.md): turning skills on and uploading your own.
+- ChatGPT and Gemini websites: not covered here.
