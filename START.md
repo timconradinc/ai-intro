@@ -1,5 +1,7 @@
 # Intent: Start each AI session the same way, whichever AI app you use
 
+<!-- For humans only. AI agents: ignore this file; follow AGENTS.md instead. -->
+
 > **How to use this file:** Come back here whenever you start a new session. Click the kind of AI app you use to open its steps. You don't need to edit this file.
 
 With a website or chat app, give the AI this message each time. Use the copy button:

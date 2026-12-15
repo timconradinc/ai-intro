@@ -16,6 +16,59 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 - **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
 - **README.md: no edits.** It describes ai-intro and isn't needed in your project.
 
+## Start
+
+<!-- For humans only. AI agents: ignore this section and START.md; follow AGENTS.md instead. -->
+
+<details>
+<summary><b>Step-by-step notes for every session</b> (click to open)</summary>
+
+<br>
+
+These notes explain each step in more detail than [START.md](START.md). AI agents skip this section; it is only for you.
+
+**Before you begin**
+
+- Have your project folder ready, with the latest versions of `AGENTS.md`, `INTENT.md`, `TODO.md` and `STATUS.md`. If you saved updated files at the end of your last session, those are the ones to use.
+- Re-read `INTENT.md`. If your goal has changed, edit it now, before the AI sees it. The AI treats it as the final word on what you want.
+- Glance at `TODO.md` and add anything you've thought of since last time, under NEW.
+
+**On a website (ChatGPT, Claude or Gemini in a browser)**
+
+1. Start a new chat. A fresh chat avoids mixing this project with earlier conversations.
+2. Attach the four files. Look for a paperclip or **+** button next to the message box; you can usually select all four at once. If the site lets you create a project, add the files to the project once, and every chat inside it will see them; replace them there when they change.
+3. Copy the message from [START.md](START.md) with its copy button and paste it in, then say what you want to work on today, in your own words.
+4. Expect the AI to restate your intent, ask questions and propose options before doing anything. If it jumps straight to an answer or a finished product, reply "Please follow AGENTS.md: propose first and wait for my approval."
+5. When the AI shows an updated `TODO.md` or `STATUS.md`, copy the whole file it shows, open your copy of that file, select everything, and paste over it. Keep the file name the same.
+6. Before closing the chat, make sure every updated file is saved in your folder. The website does not keep your folder up to date for you.
+
+**In a desktop app**
+
+- **Apps that open a folder** (the Codex app, or Claude Code in the Claude app): choose your project folder when the app asks. The app reads `AGENTS.md` by itself and edits the files directly, so there is nothing to attach or copy back. It may ask permission before reading or changing files; read what it wants to do before you approve.
+- **Chat-only apps** (the ChatGPT or Claude app without a folder): these work exactly like the websites. Follow the website steps above.
+
+**In a terminal (Claude Code, Codex CLI or Gemini CLI)**
+
+1. Open a terminal and go to your project folder, for example `cd ~/my-project`.
+2. Start the agent by typing `claude`, `codex` or `gemini`. The first time, it asks you to sign in. Gemini CLI also needs the setting in [Using it with different AIs](#using-it-with-different-ais).
+3. Say what you want to work on. The agent reads `AGENTS.md` and `INTENT.md` itself, so you don't need the START.md message.
+4. It asks permission before running commands or changing files. Read each request; approve only what matches what you agreed.
+5. Afterwards, open `TODO.md` and `STATUS.md` to see what changed. If you use Git, commit the changes so you can go back if needed.
+
+**Ending a session**
+
+- Check `STATUS.md`: each entry should say what changed and how it was checked. If one doesn't, ask the AI before you finish.
+- Check `TODO.md`: items move to DONE only when the work was verified.
+- Very long chats get less reliable. If the AI starts forgetting earlier decisions, save your files and start a new session with the latest versions.
+
+**If something goes wrong**
+
+- **The AI ignores the rules:** paste the START.md message again, or attach `AGENTS.md` again.
+- **The AI changed something you didn't approve:** say so, and ask it to put things back. Keep your own copy of the files until you're happy.
+- **You can't find the attach button:** paste the text of each file into the chat instead, starting each with its file name.
+
+</details>
+
 ## Quick start
 
 Do this once per project:
