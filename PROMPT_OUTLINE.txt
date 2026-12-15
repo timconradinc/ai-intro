@@ -1,32 +1,16 @@
 # Intent: [State the human's goal]
 
-## Work type
+Work type: [Create | Examine | Improve | Research]
+Description: [What exists, what should change, for whom, and why]
+Evidence: [Files, links, observations, measurements, earlier attempts]
+Constraints: [What must not change; time, budget, materials, tools, risks]
 
-[Create something new | Examine an existing product/process | Improve an existing product/process | Research or evaluate]
+Do not make changes yet. First:
+1. Restate my intent without changing it.
+2. Examine the current state and name what must be preserved.
+3. Propose a specification and alternatives, with tradeoffs.
+4. Define success criteria and how to verify them.
+5. List your assumptions, uncertainties and the decisions you need from me.
+6. Wait for my explicit approval.
 
-## Description
-
-[Describe what exists, what should change, who it is for, and why. Keep this in the human's own terms.]
-
-## References and evidence
-
-[Files, links, observations, feedback, photographs, measurements, previous attempts, or comparable examples.]
-
-## Constraints
-
-[What must remain unchanged; available time, materials, resources, budget, tools, rules, and risks.]
-
-## Instructions
-
-Do not start implementation, construction, writing the final deliverable, or making changes yet.
-
-First:
-1. Restate my intent without changing its meaning.
-2. Examine the current state if an existing product/process is involved.
-3. Identify what already works and must be preserved.
-4. Propose a detailed specification and alternative improvements with tradeoffs.
-5. Define measurable or observable success criteria and appropriate verification methods.
-6. State assumptions, uncertainties, and decisions requiring my input.
-7. Wait for explicit approval before implementing any changes.
-
-Place AI-suggested ideas in docs/IMPROVEMENTS.md; do not put them into TODO.md unless I explicitly approve them.
+Put your own ideas in docs/IMPROVEMENTS.md, not in TODO.md.
