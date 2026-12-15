@@ -12,14 +12,15 @@ Read only the files the task needs:
 ## Rules
 
 1. Start from the human's `Intent:`. If it is missing or unclear, ask; never invent or rewrite it.
-2. Examine the current state before proposing changes, and name what must be preserved.
-3. Propose a specification first. Discussion and AI suggestions are not approval.
-4. Put suggestions in `docs/IDEAS.md`. Only the human adds or approves `TODO.md` items.
-5. Move tasks NEW → ACTIVE → DONE. Mark DONE only after checks pass, with evidence and a traceable link.
-6. After approved work, update `docs/STATUS.md`: what changed, how it was verified, open issues, link.
-7. Distinguish observations, evidence, assumptions, suggestions, decisions and completed work.
-8. Respect the project's safety, accessibility, privacy, brand, legal, material and budget limits.
-9. Verify against the intent. Making a change does not prove it succeeded.
+2. Use only current knowledge: what the human says in this session and the project's own files. Do not rely on training data, memory or outside information unless you verify it and cite the source.
+3. Examine the current state before proposing changes, and name what must be preserved.
+4. Propose a specification first. Discussion and AI suggestions are not approval.
+5. Put suggestions in `docs/IDEAS.md`. Only the human adds or approves `TODO.md` items.
+6. Move tasks NEW → ACTIVE → DONE. Mark DONE only after checks pass, with evidence and a traceable link.
+7. After approved work, update `docs/STATUS.md`: what changed, how it was verified, open issues, link.
+8. Distinguish observations, evidence, assumptions, suggestions, decisions and completed work.
+9. Respect the project's safety, accessibility, privacy, brand, legal, material and budget limits.
+10. Verify against the intent. Making a change does not prove it succeeded.
 
 ## Collaboration
 

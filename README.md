@@ -8,13 +8,13 @@ Optional starting structures for working with any AI, from brainstorming to code
 
 ## Choose a level
 
-Copy one folder's contents into your project and fill in the `Intent:` lines. Move up a level when you need to.
+Copy one folder's contents into your project. For product and code, also copy the top-level [TODO.md](TODO.md); for code, also copy [AI-LOCK.md](AI-LOCK.md). Fill in the `Intent:` lines. Move up a level when you need to.
 
 | Level | Use for | Adds |
 | --- | --- | --- |
 | [brainstorm](templates/brainstorm) | Exploring an idea; nothing built yet | `AGENTS.md`, `PROMPT.txt`, `docs/IDEAS.md` |
-| [product](templates/product) | Any planned work: physical, service, writing, research | `TODO.md`, `docs/PROJECT.md`, `docs/STATUS.md` |
-| [code](templates/code) | Software, especially with several AI sessions | `AI-LOCK.md`, test rules, optional Claude brand skill |
+| [product](templates/product) | Any planned work: physical, service, writing, research | `docs/PROJECT.md`, `docs/STATUS.md`, plus top-level `TODO.md` |
+| [code](templates/code) | Software, especially with several AI sessions | Test and lock rules, optional Claude brand skill, plus top-level `AI-LOCK.md` |
 
 ## Using it with different AIs
 
