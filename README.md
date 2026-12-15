@@ -10,15 +10,22 @@ Pick the path that fits you.
 
 ### Path 1: Chat only (no Git or coding tools)
 
-1. **Download.** Click the green **Code** button above the file list, then **Download ZIP**. Unzip it; you get a folder named `ai-intro-main`. No account is needed.
+1. **Download** [ai-intro as a ZIP file](https://github.com/timconradinc/ai-intro/archive/refs/heads/main.zip) and unzip it; you get a folder named `ai-intro-main`. No account is needed.
 2. **Write your intent.** Right-click `INTENT.md` and open it with TextEdit (Mac) or Notepad (Windows). Replace the bracketed text on the first line with one sentence about what you want, and save.
-3. **Start a chat** with any AI. Attach `AGENTS.md`, `INTENT.md`, `CONCEPTS.md`, `TODO.md` and `STATUS.md`, then paste:
-   > Follow AGENTS.md and treat these as my project's files. Start STATUS.md with an empty log. Whenever you change CONCEPTS.md, TODO.md or STATUS.md, show the complete updated file at the end of your reply.
+3. **Start a chat** with any AI. Attach `AGENTS.md`, `INTENT.md`, `CONCEPTS.md`, `TODO.md` and `STATUS.md`, then copy this in with the copy button:
+
+   ```text
+   Follow AGENTS.md and treat these as my project's files. Start STATUS.md with an empty log. Whenever you change CONCEPTS.md, TODO.md or STATUS.md, show the complete updated file at the end of your reply.
+   ```
 4. **Save as you go.** Before closing the chat, copy each updated file back into your folder. Next time, attach the latest versions.
 
 ### Path 2: Working with the files (Git or a coding agent)
 
-1. **Clone:** `git clone https://github.com/timconradinc/ai-intro.git my-project`
+1. **Clone:**
+
+   ```sh
+   git clone https://github.com/timconradinc/ai-intro.git my-project
+   ```
 2. **Write your intent** in `INTENT.md`, and delete the old entries under "Log" in `STATUS.md`.
 3. **Start your coding agent** in the folder. It reads `AGENTS.md` by itself; see [Using it with different AIs](#using-it-with-different-ais).
 4. **Work together.** Grow big ideas in `CONCEPTS.md`, jot things to remember in `TODO.md`, and check `STATUS.md` to see what is really done. Use `AI-LOCK.md` when several AI sessions share the repository.
