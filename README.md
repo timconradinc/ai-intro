@@ -81,10 +81,23 @@ Optional tips for Claude Code users; nothing else here depends on them.
   /statusline please show a context usage bar with a percentage
   ```
 
-**Skills and plugins**
+**Skills and plugins (Claude Code only)**
 
-- **Superpowers** is a plugin of skills. Its brainstorming skill helps you explore an idea before anything is built. It's optional: `AGENTS.md` works without it.
-- **frontend-design** is a plugin for designing user interfaces.
-- Install plugins with `/plugin`, and find more skills at [skills.sh](https://skills.sh). Review third-party skills and plugins, and what they are allowed to do, before installing them.
+These are add-ons for Claude Code, Anthropic's coding tool. Other AIs don't use them, and `AGENTS.md` works without them.
+
+- **Superpowers:** a third-party collection of skills, from [github.com/obra/superpowers](https://github.com/obra/superpowers). Its brainstorming skill helps you explore an idea before anything is built; Claude uses it when you ask to brainstorm.
+- **frontend-design:** Anthropic's plugin for designing user interfaces.
+
+To install one, open Claude Code and type `/plugin`, then follow the menu to find the plugin by name. Or type the install command directly:
+
+```text
+/plugin install superpowers@anthropic-plugin-directory
+/plugin install frontend-design@anthropic-plugin-directory
+```
+
+From a terminal, the same command is `claude plugin install <name>@anthropic-plugin-directory`. These names were checked on Claude Code 2.1.347; if a name isn't found, use the `/plugin` menu. Restart Claude Code if the new skills don't appear.
+
+More skills are listed at [skills.sh](https://skills.sh). Review any third-party skill or plugin, and what it is allowed to do, before installing it.
+
 - Your own project skills live in `.claude/skills/<name>/SKILL.md` and load only when relevant.
 - Browser checks with Playwright: `claude mcp add -s project playwright -- npx @playwright/mcp@latest`
