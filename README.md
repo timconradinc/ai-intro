@@ -10,7 +10,6 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 
 - **[INTENT.md](INTENT.md): you fill it in.** Replace the first line with your goal; the other sections are optional. The AI never edits it without your approval.
 - **[TODO.md](TODO.md): you add items** under NEW, a few words each. The AI moves items to ACTIVE and DONE only once you approve the work.
-- **[CONCEPTS.md](CONCEPTS.md): you and the AI both add.** Copy the concept block for each big idea. The AI adds below your words but never rewrites them.
 - **[AGENTS.md](AGENTS.md): optional.** Edit any rule you disagree with; the AI follows your version.
 - **[STATUS.md](STATUS.md): the AI writes it.** You only delete the old log entries when you start, then read it to see what is really done.
 - **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
@@ -24,7 +23,7 @@ Pick the path that fits you.
 
 1. **Download** [ai-intro as a ZIP file](https://github.com/timconradinc/ai-intro/archive/refs/heads/main.zip) and unzip it; you get a folder named `ai-intro-main`. No account is needed.
 2. **Write your intent.** Right-click `INTENT.md` and open it with TextEdit (Mac) or Notepad (Windows). Replace the bracketed text on the first line with one sentence about what you want, and save.
-3. **Start a chat** with any AI. Attach `AGENTS.md`, `INTENT.md`, `CONCEPTS.md`, `TODO.md` and `STATUS.md`, then copy this in with the copy button:
+3. **Start a chat** with any AI. Attach `AGENTS.md`, `INTENT.md`, `TODO.md` and `STATUS.md`, then copy this in with the copy button:
 
    ```text
    Follow AGENTS.md.
@@ -33,10 +32,10 @@ Pick the path that fits you.
    Start STATUS.md with
    an empty log.
    When you change
-   CONCEPTS.md, TODO.md
-   or STATUS.md, show the
-   whole updated file at
-   the end of your reply.
+   TODO.md or STATUS.md,
+   show the whole updated
+   file at the end of
+   your reply.
    ```
 4. **Save as you go.** Before closing the chat, copy each updated file back into your folder. Next time, attach the latest versions.
 
@@ -49,13 +48,13 @@ Pick the path that fits you.
    ```
 2. **Write your intent** in `INTENT.md`, and delete the old entries under "Log" in `STATUS.md`.
 3. **Start your coding agent** in the folder. It reads `AGENTS.md` by itself; see [Using it with different AIs](#using-it-with-different-ais).
-4. **Work together.** Grow big ideas in `CONCEPTS.md`, jot things to remember in `TODO.md`, and check `STATUS.md` to see what is really done. Use `AI-LOCK.md` when several AI sessions share the repository.
+4. **Work together.** Jot things to remember in `TODO.md`, and check `STATUS.md` to see what is really done. Use `AI-LOCK.md` when several AI sessions share the repository.
 
 ## How it works
 
 **Intent → Examine → Specify → Approve → Execute → Verify → Learn.** The human states the outcome. The AI examines what exists, proposes options and success criteria, and waits for approval. It makes a small change, verifies it against the intent, and records the result. AI suggestions are proposals, never approvals.
 
-Only brainstorming? `INTENT.md`, `AGENTS.md` and `CONCEPTS.md` are enough. In this repository, `INTENT.md` is a blank template; ai-intro's own intent is the line at the top of this README.
+Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, `INTENT.md` is a blank template; ai-intro's own intent is the line at the top of this README.
 
 ## Using it with different AIs
 
