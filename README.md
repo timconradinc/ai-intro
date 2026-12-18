@@ -1,6 +1,6 @@
 # Intent: Build a reusable, discipline-neutral framework for AI-assisted work
 
-# AI Intro: intent-led workflows
+# AI Scaffold: intent-led workflows
 
 A few plain-text files that help you work with any AI, from brainstorming to code, while you stay in charge. Adapted from [Ed Donner's Accountable project](https://github.com/ed-donner/accountable/tree/main/docs).
 
@@ -15,7 +15,7 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 - **[START.md](START.md): no edits.** Steps for starting each session, by kind of AI app.
 - **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
 - **[ai-notes/](ai-notes/): no edits, optional.** Tips for each AI app; leave the folder out of your project if you like.
-- **README.md: no edits.** It describes ai-intro and isn't needed in your project.
+- **README.md: no edits.** It describes ai-scaffold and isn't needed in your project.
 
 ## Memory
 
@@ -96,13 +96,13 @@ These notes explain each step in more detail than [START.md](START.md). AI agent
 
 Do this once per project:
 
-1. **Get the files.** [Download them as a ZIP file](https://github.com/timconradinc/ai-intro/archive/refs/heads/main.zip) and unzip it (no account needed), or clone them:
+1. **Get the files.** [Download them as a ZIP file](https://github.com/timconradinc/ai-scaffold/archive/refs/heads/main.zip) and unzip it (no account needed), or clone them:
 
    ```sh
-   git clone https://github.com/timconradinc/ai-intro.git my-project
+   git clone https://github.com/timconradinc/ai-scaffold.git my-project
    ```
 2. **Write your intent.** Right-click `INTENT.md` and open it with TextEdit (Mac) or Notepad (Windows). Replace the bracketed text on the first line with one sentence about what you want, and save.
-3. **Clear the old log.** In `STATUS.md`, delete the entries under "Log"; they are ai-intro's own history.
+3. **Clear the old log.** In `STATUS.md`, delete the entries under "Log"; they are ai-scaffold's own history.
 
 Then, every time you work with an AI, open [START.md](START.md) and pick the kind of app you use.
 
@@ -110,7 +110,7 @@ Then, every time you work with an AI, open [START.md](START.md) and pick the kin
 
 **Intent → Examine → Specify → Approve → Execute → Verify → Learn.** The human states the outcome. The AI examines what exists, proposes options and success criteria, and waits for approval. It makes a small change, verifies it against the intent, and records the result. AI suggestions are proposals, never approvals.
 
-Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, `INTENT.md` is a blank template; ai-intro's own intent is the line at the top of this README.
+Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, `INTENT.md` is a blank template; ai-scaffold's own intent is the line at the top of this README.
 
 ## Using it with different AIs
 
