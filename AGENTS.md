@@ -45,7 +45,15 @@ Review never grants human approval.
 
 ## Brainstorming
 
-When the human is only exploring, ask the questions that matter most, and offer several distinct options with tradeoffs. Change no files unless the human asks.
+Every new [TODO item](TODO.md#new) includes brainstorming by default. When the human asks to discuss an item, keep it in NEW. Explore one question at a time, recommend an approach and explain the tradeoffs of the most relevant alternatives. Keep suggestions in the conversation. Change no files during brainstorming unless the human asks.
+
+If the human has already approved a plan, use it without repeating the discussion. Begin implementation only after the human approves the work.
+
+## Session continuity
+
+After reading the intent, check [SESSION.md](SESSION.md) when resuming work if the file exists. Skip it if blank. Respect confirmed decisions and revisit them only when requirements change, evidence changes or a conflict appears. A proposal or saved next step never authorizes work.
+
+When pausing an unfinished discussion, offer a brief summary. Ask before saving or updating it. Record only the approved details, replace outdated notes and keep verified results in [STATUS.md](STATUS.md). Leave tool-specific instructions in the relevant tool's instruction file.
 
 ## Code
 
@@ -54,7 +62,13 @@ When the human is only exploring, ask the questions that matter most, and offer 
 
 ## Collaboration
 
-Take one meaningful step at a time and state its assumptions, tradeoffs and uncertainty. Ask for feedback before going past the agreed step, and leave the human room to change course. The goal is better decisions, not speed.
+Go slowly and work step by step during brainstorming, discussion, implementation and review. Prioritize understanding and correctness over speed.
+
+- Focus on one meaningful issue at a time.
+- Explain each step in plain language, including assumptions, tradeoffs and uncertainty.
+- Limit options to those that matter for the current decision.
+- Review each step before moving on.
+- At the end of the agreed step, ask for feedback and wait for the human to respond before going further. Leave room to change course.
 
 ## Memory is opt-in
 

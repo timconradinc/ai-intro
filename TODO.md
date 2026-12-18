@@ -6,13 +6,11 @@
 
 ## Task rules
 
-Only the human adds items. Adding an item to NEW does not authorize work on it. Move an item to ACTIVE when authorized work starts, and to DONE only after verification and the [step-by-step review](AGENTS.md#step-by-step-review) pass. Include evidence and a link to the change.
+Only the human adds items. Adding an item to NEW does not authorize work on it. Move an item to DONE only after verification and the [step-by-step review](AGENTS.md#step-by-step-review) pass. Include evidence and a link to the change.
 
-Use the NEW - BRAINSTORM section for brainstorming. Do not build until a plan is thought out and implementation steps are decided on.
+Every new item includes [brainstorming](AGENTS.md#brainstorming) by default. Keep it in NEW during discussion. Move it to ACTIVE when the human approves the plan and implementation begins.
 
 ## NEW
-
-### NEW - BRAINSTORM
 
 ## ACTIVE
 

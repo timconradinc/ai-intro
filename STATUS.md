@@ -38,3 +38,7 @@ After each approved piece of work, add an entry: date, what changed, how it was 
 - **2026-12-17:** Renamed the GitHub repository to [ai-scaffold](https://github.com/timconradinc/ai-scaffold) and updated the README title, download and clone links. Verified with `gh repo view`, `git ls-remote origin HEAD` and `git diff --check`. No known documentation issues.
 
 - **2026-12-17** Added [step-by-step review and AI-IGNORE sections](https://github.com/timconradinc/ai-scaffold/commit/b352299) across five files. A one-line intent leaves the guide intact. Python CLI checks passed for six heading levels, nested headings, end of file, visible notes, active instructions and review links. Refined one check to distinguish the help block from historical references. `git diff --check` passed. These are instructions for agents. Compliance across AI tools remains untested.
+
+- **2026-12-17** Updated [collaboration](AGENTS.md#collaboration) and [task rules](TODO.md#task-rules) to slow the pace and include brainstorming in every new item. Reviewed the diff for approval boundaries and checked section links and task order with Python. `git diff --check` passed. Agent behavior across tools remains untested.
+
+- **2026-12-17** Added an optional [session handoff](SESSION.md), [shared continuity rules](AGENTS.md#session-continuity) and a [Claude Code entry point](CLAUDE.md). Checked the import, links, blank sections and approval rule with Python and reviewed whitespace with Git. Live Claude Code behavior remains untested.
