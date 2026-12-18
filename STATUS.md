@@ -44,3 +44,5 @@ After each approved piece of work, add an entry: date, what changed, how it was 
 - **2026-12-17** Added an optional [session handoff](SESSION.md), [shared continuity rules](AGENTS.md#session-continuity) and a [Claude Code entry point](CLAUDE.md). Checked the import, links, blank sections and approval rule with Python and reviewed whitespace with Git. Live Claude Code behavior remains untested.
 
 - **2026-12-17** Updated [memory rules](AGENTS.md#memory-is-opt-in) and [setup guidance](README.md#memory) to isolate conversations across tools by default and explain who can read approved handoffs. Python checks confirmed the consent requirements, setting limitations, links and Claude import. `git diff --check` passed. Provider settings and live agent behavior remain unverified.
+
+- **2026-12-17** Moved the [README guide](README.md#ai-ignore) under one AI-IGNORE heading and updated the [two-file quick start](README.md#quick-start). Python checks confirmed the intent, title and original Start section were preserved, all guide headings were subordinate and local links resolved. `git diff --check` passed. Live AI behavior remains untested.

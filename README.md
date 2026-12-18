@@ -2,20 +2,41 @@
 
 # AI Scaffold: intent-led workflows
 
-A few plain-text files that help you work with any AI, from brainstorming to code, while you stay in charge. Adapted from [Ed Donner's Accountable project](https://github.com/ed-donner/accountable/tree/main/docs).
+# AI-IGNORE
+
+Everything below this heading is for people. The [AI instructions](AGENTS.md#human-only-content) tell agents to skip this section. You can leave it in place.
+
+AI Scaffold helps you describe a goal, explore one decision at a time and review the result before moving on. Adapted from [Ed Donner’s Accountable project](https://github.com/ed-donner/accountable/tree/main/docs).
+
+## Quick start
+
+**Two files, one edit.** You can start with an unfinished idea.
+
+1. Copy [AGENTS.md](AGENTS.md) and [INTENT.md](INTENT.md) into your project. If you [download the ZIP](https://github.com/timconradinc/ai-scaffold/archive/refs/heads/main.zip), take just those two files. Keep any existing project instructions and review differences before merging them.
+2. Replace the bracketed text on the first line of your copy of `INTENT.md`. For example, `# Intent: Help first-time visitors find the community garden without getting lost.` Leave the rest alone.
+3. Check [memory settings](#memory) in your AI tool. Give it access to both files or attach them to a chat. Try this first message.
+
+> Read AGENTS.md and INTENT.md. Tell me what you understand about my goal. Help me explore one decision at a time. Explain why it matters and wait for my answer before moving on.
+
+## How it works
+
+Start with a conversation. The AI should check what already exists, explain what needs to stay the same and suggest a next step. You can change direction or ask for alternatives. Once you approve the work, the AI should make the agreed change, check it against your goal and report anything it could not verify.
 
 ## What you edit
 
-Text in [square brackets] is a placeholder: replace it with your own words, or delete it. Each file opens with a "How to use this file" note, which you can keep or delete.
+You own the goal in [INTENT.md](INTENT.md) and can change the working rules in [AGENTS.md](AGENTS.md). Add other files only when they help. Ask the AI to create a blank project record when you need one. This repository’s [STATUS.md](STATUS.md) contains the scaffold’s own history.
 
-- **[INTENT.md](INTENT.md): you fill it in.** Replace the first line with your goal; the other sections are optional. The AI never edits it without your approval.
-- **[TODO.md](TODO.md): you add items** under NEW, a few words each. The AI moves items to ACTIVE and DONE only once you approve the work.
-- **[AGENTS.md](AGENTS.md): optional.** Edit any rule you disagree with; the AI follows your version.
-- **[STATUS.md](STATUS.md): the AI writes it.** You only delete the old log entries when you start, then read it to see what is really done.
-- **[START.md](START.md): no edits.** Steps for starting each session, by kind of AI app.
-- **[AI-LOCK.md](AI-LOCK.md): no edits.** For code only. You act on it only to clear a lock after a crash (see its last section).
-- **[ai-notes/](ai-notes/): no edits, optional.** Tips for each AI app; leave the folder out of your project if you like.
-- **README.md: no edits.** It describes ai-scaffold and isn't needed in your project.
+| When you want to… | File | How to use it |
+| --- | --- | --- |
+| Track ideas | [TODO.md](TODO.md) | Add a few words under NEW. Brainstorm there. Move to ACTIVE when approved work begins and DONE after verification. |
+| Track results | [STATUS.md](STATUS.md) | Have the AI record what changed, how it was checked and what remains open. |
+| Resume a discussion | [SESSION.md](SESSION.md) | Approve a short summary of decisions, proposals, open questions and the next step before saving it. |
+| Use Claude Code | [CLAUDE.md](CLAUDE.md) | See how this project references the shared rules with `@AGENTS.md`. Preserve any existing Claude instructions. |
+| Coordinate several coding sessions | [AI-LOCK.md](AI-LOCK.md) | Have each session follow the shared lock instructions before editing, building or committing. |
+
+## Using it with different AIs
+
+See [START.md](START.md) for session prompts and [ai-notes](ai-notes/) for tool-specific guidance. When switching tools, share only the project files you want the next tool to read.
 
 ## Memory
 
@@ -93,31 +114,6 @@ These notes explain each step in more detail than [START.md](START.md). AI agent
 - **You can't find the attach button:** paste the text of each file into the chat instead, starting each with its file name.
 
 </details>
-
-## Quick start
-
-Do this once per project:
-
-1. **Get the files.** [Download them as a ZIP file](https://github.com/timconradinc/ai-scaffold/archive/refs/heads/main.zip) and unzip it (no account needed), or clone them:
-
-   ```sh
-   git clone https://github.com/timconradinc/ai-scaffold.git my-project
-   ```
-2. **Write your intent.** Right-click `INTENT.md` and open it with TextEdit (Mac) or Notepad (Windows). Replace the bracketed text on the first line with one sentence about what you want, and save.
-3. **Clear the old log.** In `STATUS.md`, delete the entries under "Log"; they are ai-scaffold's own history.
-
-Then, every time you work with an AI, open [START.md](START.md) and pick the kind of app you use.
-
-## How it works
-
-**Intent → Examine → Specify → Approve → Execute → Verify → Learn.** The human states the outcome. The AI examines what exists, proposes options and success criteria, and waits for approval. It makes a small change, verifies it against the intent, and records the result. AI suggestions are proposals, never approvals.
-
-Only brainstorming? `INTENT.md` and `AGENTS.md` are enough. In this repository, `INTENT.md` is a blank template; ai-scaffold's own intent is the line at the top of this README.
-
-## Using it with different AIs
-
-- **Chat AIs** (ChatGPT, Claude, Gemini on the web): follow [START.md](START.md).
-- **Coding agents:** Codex, Cursor and Copilot read `AGENTS.md` directly. Claude Code reads it when there is no `CLAUDE.md`; otherwise put `@AGENTS.md` in `CLAUDE.md`. Gemini CLI needs a setting first; see [ai-notes/gemini-cli.md](ai-notes/gemini-cli.md). Tips for each AI are in [ai-notes](ai-notes/). Tool behaviour changes often, so check each tool's documentation.
 
 ## Skills for any AI
 
