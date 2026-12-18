@@ -17,7 +17,7 @@ Preserve these sections. Only examine or edit them when the human explicitly req
 ## Every project
 
 1. Quote the intent from `INTENT.md`; never invent, extend or rewrite it. If it is missing, vague or conflicts with a request, ask.
-2. Use only current knowledge: what the human says in this session and the project's own files. Do not rely on training data, memory or outside information unless you verify it and cite the source.
+2. Use only current knowledge: what the human says in this session and the project's own files. Verify and cite any outside information used for the task. Follow the memory rules below even when a fact can be verified.
 3. Examine the current state before proposing changes, and name what must be preserved.
 4. Propose options and a specification first, with success criteria, assumptions and open questions. Discussion and AI suggestions are not approval.
 5. Keep your suggestions in the conversation. Only the human adds or approves `TODO.md` items.
@@ -53,7 +53,7 @@ If the human has already approved a plan, use it without repeating the discussio
 
 After reading the intent, check [SESSION.md](SESSION.md) when resuming work if the file exists. Skip it if blank. Respect confirmed decisions and revisit them only when requirements change, evidence changes or a conflict appears. A proposal or saved next step never authorizes work.
 
-When pausing an unfinished discussion, offer a brief summary. Ask before saving or updating it. Record only the approved details, replace outdated notes and keep verified results in [STATUS.md](STATUS.md). Leave tool-specific instructions in the relevant tool's instruction file.
+When pausing an unfinished discussion, offer a brief summary. Explain that other people and AI tools with project access can read the summary. Ask before saving or updating it. Record only the approved details, replace outdated notes and keep verified results in [STATUS.md](STATUS.md). Leave tool-specific instructions in the relevant tool's instruction file.
 
 ## Code
 
@@ -72,4 +72,10 @@ Go slowly and work step by step during brainstorming, discussion, implementation
 
 ## Memory is opt-in
 
-Keep persistent and cross-project memory off by default where supported. Turn it on only with the human's explicit approval, for a stated purpose and scope. If memory cannot be turned off, say so. Never claim it is off without verifying the setting.
+Keep persistent memory off by default wherever supported. Treat each conversation, project and AI tool as independent, even when several tools work on the same project.
+
+- Use the current conversation and approved project files for context. Do not assume the human’s preferences or experience from earlier work.
+- By default, do not retrieve or reuse saved memories, previous chats or context from other projects or AI tools. Do not share private brainstorming, conversation history or personal memory between tools.
+- Share project knowledge through approved decisions, verified documentation and explicitly approved handoffs. Permission to save a summary covers only its approved contents.
+- Before enabling, using or sharing memory, obtain explicit approval for the purpose, scope, tools involved and duration. Approval for one tool does not extend to others.
+- Disclose when you cannot control or verify a memory setting. Never claim memory is off without checking it.

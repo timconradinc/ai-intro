@@ -20,7 +20,9 @@ Text in [square brackets] is a placeholder: replace it with your own words, or d
 ## Memory
 
 > [!IMPORTANT]
-> **Turn off AI memory before you start.** With memory on, an AI can carry details from one project or conversation into another. `AGENTS.md` keeps memory off unless you decide otherwise.
+> **Check memory settings in each AI tool before you start.** Turn memory off wherever possible. [The scaffold’s rules](AGENTS.md#memory-is-opt-in) tell agents to keep conversations separate by default. They cannot enforce provider settings.
+>
+> Anyone with access to the project, including other AI tools, may read its files. Approve only what you want shared before saving a handoff in [SESSION.md](SESSION.md).
 
 <details>
 <summary><b>How to turn memory off in each AI</b> (click to open)</summary>
