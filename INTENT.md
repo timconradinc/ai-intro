@@ -1,31 +1,11 @@
 # Intent: [One sentence: the outcome you want and why it matters]
 
-> **How to use this file:** Fill this in before you ask an AI to do anything. Only the `# Intent:` line at the top is required; the sections below help when you have more to say. Replace each bracketed hint with your own words, or delete the section. When your goal changes, change this file first.
+## AI-IGNORE
 
-The human writes this file; every AI reads it first. Describe a result, not a solution, in plain words. Fill in only the sections that apply, write "unknown" rather than guess, and date each revision.
+Replace the bracketed text on the first line with your goal. That is the only required edit. Leave this guide in place.
 
 Example: `# Intent: Make the kitchen chair comfortable for an hour of sitting, without changing its look.`
 
-## Outcome
+Write any extra details under **Notes** in your own words. You can describe what exists, what must stay the same, how to check success, what is out of scope and which questions remain open. Date revisions when your goal changes.
 
-[What will be true when this is done, for whom, and why it matters]
-
-## Current state
-
-[What exists today, or "new". Evidence with dates and links. What works and must be preserved. Known problems, kept apart from assumptions.]
-
-## Constraints
-
-[What must not change; budget, time, materials, tools, technology, brand; safety, legal, privacy and accessibility obligations.]
-
-## Done when
-
-[One to three signs you can observe or measure, and how to check them: tests and real use for software; fit and safety for objects; time and feedback for services; comprehension for writing; sources for research.]
-
-## Not this
-
-[What is out of scope]
-
-## Open questions
-
-[Decisions only the human can make]
+## Notes

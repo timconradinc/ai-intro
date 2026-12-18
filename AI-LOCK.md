@@ -1,5 +1,7 @@
 # Intent: Let one AI edit at a time across linked Git worktrees
 
+## AI-IGNORE
+
 > **How to use this file:** You need this only when several AI sessions work on the same code repository at the same time. Paste the quoted instruction below into each AI, and they will take turns. You never run the commands yourself, except to clear a lock left behind by a crashed session (see "Stale locks" at the end).
 
 ## Give this instruction to each AI
@@ -39,7 +41,7 @@ printf 'Acquired by session %s\n' "$session"
 
 Continue only if it prints `Acquired`. If `mkdir` fails, another session holds the lock: stay read-only and retry later.
 
-While you hold the lock, move the task from NEW to ACTIVE. After verifying the work, move it to DONE with a link to the change. Leave unfinished work in ACTIVE.
+While you hold the lock, move the task from NEW to ACTIVE. After verification and the [step-by-step review](AGENTS.md#step-by-step-review) pass, move it to DONE with a link to the change. Leave unfinished work in ACTIVE.
 
 ## Release
 

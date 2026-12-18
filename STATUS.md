@@ -1,5 +1,7 @@
 # Intent: Record verified work and the current stage without overstating progress
 
+## AI-IGNORE
+
 > **How to use this file:** Read this to see what has actually been done and checked. Each log entry says what changed, how it was verified and where to find the change. If an entry doesn't say how it was verified, ask the AI.
 
 ## Current stage
@@ -8,7 +10,7 @@ Framework templates are available. No project has been scoped or implemented.
 
 ## Log
 
-After each approved piece of work, add an entry: date, what changed, how it was verified, the result, open issues, and a link to the commit or change record. Never infer completion from an AI response alone.
+After each approved piece of work, add an entry: date, what changed, how it was verified, the [step-by-step review](AGENTS.md#step-by-step-review) findings, failed or incomplete checks, open issues, and a link to the commit or change record. Never infer completion from an AI response alone.
 
 - **2026-12-14:** Intent: Explain the AI lock more fully and cut words and files to the minimum. Cut 16 files to 9 and ~4,000 words to ~1,800. Merged the docs/ templates into PROJECT.md, the workflow examples and Claude Code notes into README, and removed duplicated rules. AI-LOCK.md now covers how the lock works, checking, stale locks and limits. Verified: no dangling file references; lock acquire, contention across worktrees, check, wrong-session release refusal, owner release and stale cleanup tested in a scratch repo. Commit eb6e4ce, https://github.com/timconradinc/ai-intro/pull/2.
 - **2026-12-15:** Intent: Fix review points 1 and 2 from PR #2. Restored the "distinguish" wording of AGENTS.md rule 7, including "evidence". Stale-lock cleanup now checks the abandoned session ID before removing the lock, and covers ownerless locks. Verified in a scratch repo: stale lock removed, newer lock kept, ownerless lock removed, rmdir refused while an owner file exists. https://github.com/timconradinc/ai-intro/pull/3
