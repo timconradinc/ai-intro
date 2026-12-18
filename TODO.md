@@ -4,7 +4,12 @@
 
 Only the human adds items. Adding an item to NEW does not authorize work on it. Move an item to ACTIVE when authorized work starts, and to DONE once verified, with a link to the change.
 
+Use the TODO - BRAINSTORM section for brainstorming. Do not build until a plan is thought out and implementation steps are decided on.
+
+
 ## NEW
+
+### NEW - BRAINSTORM
 
 ## ACTIVE
 
