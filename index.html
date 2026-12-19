@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a project · AI Scaffold</title>
+<link rel="stylesheet" href="wizard.css">
+<script defer src="wizard.js"></script>
+</head>
+<body>
+<header>
+  <strong><svg width="34" height="36" viewBox="0 0 34 36" aria-hidden="true"><path fill="#3157df" d="M0 10 17 1l17 9-17 9zM0 18l5-3 12 6.4L29 15l5 3-17 9zM0 26l5-3 12 6.4L29 23l5 3-17 9z"/></svg>AI Scaffold</strong>
+  <button id="help">How it works <span aria-hidden="true">?</span></button>
+</header>
+<main>
+  <aside aria-label="Project setup">
+    <p class="label">Project setup</p>
+    <ol><li data-step="1" aria-current="step">Your project</li><li data-step="2">Project details</li><li data-step="3">AI preferences</li><li data-step="4">Get your files</li></ol>
+  </aside>
+  <form>
+    <p class="label" id="progress">Step 1 of 4</p>
+    <section>
+      <h1 tabindex="-1">Start a project</h1>
+      <label class="field" for="project">Project name</label>
+      <input id="project" required maxlength="80" placeholder="Community garden" autocomplete="off">
+      <label class="field" for="goal">What would you like to accomplish?</label>
+      <p id="hint">Describe your idea in your own words. One sentence is enough to get started.</p>
+      <textarea id="goal" required rows="3" maxlength="600" placeholder="I want to…" aria-describedby="hint"></textarea>
+      <button type="button" id="example">Show an example</button>
+      <p id="sample" hidden>I want to plan a neighborhood garden that families can care for together.</p>
+    </section>
+    <section hidden>
+      <h1 tabindex="-1"><label for="notes">What else should your AI know?</label></h1>
+      <p>Optional. Include any constraints, what to preserve or how you’ll know the project worked.</p>
+      <textarea id="notes" rows="5" placeholder="Something important to keep in mind…"></textarea>
+    </section>
+    <section hidden>
+      <h1 tabindex="-1" id="style">How should your AI explain things?</h1>
+      <p>Optional. Your AI will take one step at a time and ask before making changes.</p>
+      <div role="radiogroup" aria-labelledby="style">
+        <label><input type="radio" name="detail" checked value="Use plain language and explain important tradeoffs.">Plain language (default)</label>
+        <label><input type="radio" name="detail" value="Keep replies brief. Lead with the recommendation and summarize the checks.">Short and direct</label>
+        <label><input type="radio" name="detail" value="Explain each step with examples and define unfamiliar terms.">Detailed, with examples</label>
+      </div>
+    </section>
+    <section hidden>
+      <h1 tabindex="-1">Your starter files</h1>
+      <p>Extract <strong id="archive"></strong> in a new location. Open README.md first. Your goal is in INTENT.md and your ideas go in TODO.md.</p>
+      <details><summary>INTENT.md · Your goal</summary><pre id="intent"></pre></details>
+      <details><summary>AGENTS.md · Working rules</summary><pre id="rules"></pre></details>
+      <details><summary>All included files</summary><pre id="manifest"></pre></details>
+      <h2>Set up Git <small>Optional</small></h2>
+      <p>Open a terminal in the folder containing your extracted project. Run these commands there.</p>
+      <pre class="commands" id="git"></pre>
+      <button type="button" id="copyGit">Copy Git commands</button>
+      <details><summary>Push to GitHub</summary>
+        <p>After the local commit, review your files. With GitHub CLI signed in, this creates a private repository and uploads the project.</p>
+        <pre class="commands" id="remote"></pre>
+        <button type="button" id="copyRemote">Copy GitHub command</button>
+      </details>
+      <p>Start your first conversation with this prompt.</p>
+      <blockquote>Read AGENTS.md and INTENT.md. Summarize my goal, then help me explore one decision at a time. Wait for my answer before moving on.</blockquote>
+      <button type="button" id="copy">Copy prompt</button>
+    </section>
+    <p role="alert" id="error"></p>
+    <nav>
+      <button type="button" id="back" hidden>← Back</button>
+      <button type="button" id="skip" hidden>Skip</button>
+      <button class="primary" id="next">Continue →</button>
+    </nav>
+  </form>
+</main>
+<footer><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3M8 10v2"/></svg>Your answers stay in this browser until you share the files.</footer>
+<dialog aria-labelledby="about">
+  <h2 id="about">How it works</h2>
+  <p>Enter a project name and one goal. Skip the next two questions or add details and choose how much explanation you want.</p>
+  <p>Review your project files and download them as a ZIP. This page creates the files locally. Reloading clears your answers.</p>
+  <p>Before sharing, check your AI tool’s memory settings. The instructions can’t change those settings for you.</p>
+  <p>Need help? <a href="START.md" target="_blank" rel="noopener">Session prompts</a> · <a href="README.md#popular-skills-by-ai" target="_blank" rel="noopener">Tool guides</a></p>
+  <button class="primary" id="close">Got it</button>
+</dialog>
+<noscript>This wizard needs JavaScript. You can also copy <a href="AGENTS.md">AGENTS.md</a> and <a href="INTENT.md">INTENT.md</a> and edit the first line of INTENT.md.</noscript>
+</body>
+</html>
