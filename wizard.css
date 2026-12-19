@@ -28,7 +28,8 @@ textarea{width:100%;border:1px solid #a9b6d0;border-radius:12px;resize:vertical;
 :focus-visible:not(h1){outline:3px solid #5577ed;outline-offset:3px}
 #example,#copy{font-size:13px}
 nav{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);gap:24px;justify-content:flex-end}
-#back{margin-right:auto}
+.stepBar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;min-height:44px}
+.stepBar .label{margin:0}
 .primary{padding:13px 24px;border-radius:10px;font-size:16px}
 .primary:hover{background:#163ab8;text-decoration:none}
 footer{justify-content:center;font-size:13px;margin:24px 6%;gap:7px}
@@ -78,3 +79,7 @@ small{font-size:13px;color:#53617c;font-weight:500}
 .pasteGuide p{font-size:14px;margin:8px 0 14px}
 .pasteGuide details p{margin-bottom:0}
 kbd{font:600 .92em system-ui;white-space:nowrap}
+
+.promptGuide{background:#eef3ff;border-left:3px solid var(--blue);padding:12px 16px;border-radius:6px}
+.promptGuide p{margin:4px 0;font-size:14px}
+.promptGuide button{padding-bottom:2px}

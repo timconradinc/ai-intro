@@ -44,19 +44,32 @@ function buildPrompt() {
     }
   }
   parts.push([
-    'How to help me',
+    'HOW TO HELP ME',
     form.elements.detail.value,
     'Start with a concise answer. If something essential is unclear, ask one focused question and explain why it matters. Let me set the pace.',
     'Check your answer. Distinguish facts from assumptions, challenge faulty premises respectfully and flag uncertainty. For research, link to reliable sources you actually checked and say when you cannot verify a claim. Never invent references.',
     'Ask before taking action on my behalf. If useful, offer one next step.'
   ].join('\n'))
   parts.push([
-    'Privacy and memory',
+    'PRIVACY AND MEMORY',
     form.elements.privacy.value,
     'Use only this conversation and information I approve. Never infer personal traits from my question. Start with a privacy report explaining what you use, where it is saved or shared, who can access it and how long it is retained. Report memory, history, sharing and retention separately. Say “Cannot verify” for unknown settings.',
     'Keep later updates brief. Before saving or sharing private information, explain the purpose, recipients, duration and removal options, then wait for my permission.'
   ].join('\n'))
   return parts.join('\n\n')
+}
+
+find('#editGuidance').onclick = () => {
+  const editor = find('#promptText')
+  const start = editor.value.lastIndexOf('\n\nHOW TO HELP ME\n')
+  editor.focus()
+  if (start < 0) {
+    find('#promptStatus').textContent = 'The heading was edited. You can edit the instructions directly in the prompt.'
+    return
+  }
+  const pos = start + '\n\nHOW TO HELP ME\n'.length
+  editor.setSelectionRange(pos, pos)
+  editor.scrollTop = Math.max(0, editor.scrollTop - 45)
 }
 
 find('#copyPrompt').onclick = async () => {
@@ -136,6 +149,24 @@ find('#workingFiles').ontoggle = async () => {
 }
 find('#zipButton').onclick = () => download(folder + '.zip', zip(files, folder))
 
+// Browser history holds only a step number, never the question or draft.
+let generatedPrompt = ''
+history.replaceState({wizardStep: 0}, '')
+window.addEventListener('popstate', event => {
+  const index = event.state?.wizardStep
+  if (!Number.isInteger(index) || !pages[index]) return
+  if (index > 0 && !goal.value.trim()) {
+    show(0)
+    return
+  }
+  show(index)
+})
+
+function advance() {
+  history.pushState({wizardStep: step + 1}, '')
+  show(step + 1)
+}
+
 function show(index) {
   error.textContent = ''
   if (index === 1) updateBackground()
@@ -145,7 +176,11 @@ function show(index) {
     folder = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-project'
     if (/^(con|prn|aux|nul|com\d|lpt\d)$/.test(folder)) folder += '-project'
-    find('#promptText').value = buildPrompt()
+    const built = buildPrompt()
+    if (built !== generatedPrompt) {
+      find('#promptText').value = built
+      generatedPrompt = built
+    }
     find('#promptStatus').textContent = ''
     find('#projectOptions').open = false
     find('#workingFiles').open = false
@@ -190,14 +225,14 @@ async function loadScaffold() {
   return scaffold
 }
 
-find('#back').onclick = () => show(step - 1)
+find('#back').onclick = () => history.back()
 find('#skip').onclick = () => {
   if (step === 1) find('#include').checked = false
   if (step === 2) {
     form.elements.detail[0].checked = true
     form.elements.privacy[0].checked = true
   }
-  show(step + 1)
+  advance()
 }
 form.onsubmit = event => {
   event.preventDefault()
@@ -206,7 +241,7 @@ form.onsubmit = event => {
     goal.reportValidity()
     return
   }
-  if (step < 3) return show(step + 1)
+  if (step < 3) advance()
 }
 
 function download(filename, blob) {

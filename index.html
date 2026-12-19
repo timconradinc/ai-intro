@@ -20,7 +20,10 @@
     <ol><li data-step="1" aria-current="step">Your question</li><li data-step="2">Background</li><li data-step="3">Response style</li><li data-step="4">Your prompt</li></ol>
   </aside>
   <form>
-    <p class="label" id="progress">Step 1 of 4</p>
+    <div class="stepBar">
+      <p class="label" id="progress">Step 1 of 4</p>
+      <button type="button" id="back" hidden>← Back</button>
+    </div>
     <section>
       <h1 tabindex="-1"><label for="goal">What would you like to ask?</label></h1>
       <p id="hint">Start with your own words. We’ll build a prompt you can copy and paste. No AI is connected.</p>
@@ -78,6 +81,11 @@
     <section hidden>
       <h1 tabindex="-1">Your prompt</h1>
       <p>Review and edit the message below. Copy it, then paste it into a chat of your choice when you’re ready.</p>
+      <div class="promptGuide">
+        <strong>How to help me</strong>
+        <p>These instructions follow your question. They tell the AI how to explain, check facts and ask follow-up questions.</p>
+        <button type="button" id="editGuidance">Edit these instructions ↓</button>
+      </div>
       <textarea id="promptText" rows="13" aria-label="Your prompt" spellcheck="false"></textarea>
       <button type="button" id="copyPrompt" class="primary">Copy my prompt</button>
       <p id="promptStatus" role="status"></p>
@@ -95,7 +103,7 @@
         </details>
         <p>Check your chat’s privacy settings and review the pasted text before sending. Copying puts the message on your device’s clipboard, which may sync across devices.</p>
       </div>
-      <small>Edits here affect only the copied message. Going back rebuilds it from your answers.</small>
+      <small>Edits here affect only the copied message. Changing your answers rebuilds the message.</small>
       <details id="projectOptions"><summary>Save, share or download a project</summary>
       <p>Project files use your original answers, including any saved background you left out of the prompt. Review them before sharing.</p>
       <p>Keep a copy for yourself, pass work to a teammate or give someone a fresh starting point.</p>
@@ -130,7 +138,6 @@
     </section>
     <p role="alert" id="error"></p>
     <nav>
-      <button type="button" id="back" hidden>← Back</button>
       <button type="button" id="skip" hidden>Skip</button>
       <button class="primary" id="next">Continue →</button>
     </nav>
