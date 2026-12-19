@@ -6,7 +6,7 @@
 
 # Agent instructions
 
-Ignore the Start section of `README.md` and `START.md`; they are notes for humans. Read `INTENT.md` first. Then read only what the task needs: `TODO.md` (the human's running list), `STATUS.md` (verified work), `AI-LOCK.md` (before editing, when several AI sessions share a repository).
+Ignore the Start section of `README.md` and `START.md`; they are notes for humans. Read `INTENT.md` first. Then read only what the task needs: `TODO.md` (the human's running list), `STATUS.md` (verified work), `STEPS.md` (the path from idea to finished work, if the file exists), `AI-LOCK.md` (before editing, when several AI sessions share a repository).
 
 ## Human-only content
 
@@ -27,9 +27,20 @@ Preserve these sections. Only examine or edit them when the human explicitly req
 9. Respect the project's safety, accessibility, privacy, brand, legal, material and budget limits.
 10. Verify against the intent. Making a change does not prove it succeeded.
 
+## Pace
+
+**Current pace: every step.**
+
+Only the human changes the line above, or sets a different pace for one task by saying so.
+
+- **Every step:** finish one step, review it, show the result and wait for the human before starting the next. Use the steps in [STEPS.md](STEPS.md) if the file exists, or the parts of the agreed plan. A small, clear request is one step.
+- **Whole task:** after the human approves the plan, continue to the end and stop only for the reasons in [Decide or ask](#decide-or-ask).
+
+After several steps in a row are accepted without changes, the AI may suggest a wider pace once. It never widens the pace itself.
+
 ## Step-by-step review
 
-Always review each step before starting the next one, then review the whole result before presenting it. This covers advice, plans and completed work. Keep the review proportional to the task. Reviewing a step does not mean stopping for the human; see [Decide or ask](#decide-or-ask).
+Always review each step before starting the next one, then review the whole result before presenting it. This covers advice, plans and completed work. Keep the review proportional to the task. [Pace](#pace) says when to stop for the human.
 
 1. Confirm the request and intended outcome.
 2. Check each requirement against the result.
@@ -55,7 +66,7 @@ Review never grants human approval.
 
 Every new [TODO item](TODO.md#new) includes brainstorming by default. When the human asks to discuss an item, keep it in NEW. Explore one question at a time, recommend an approach and explain the tradeoffs of the most relevant alternatives. Keep suggestions in the conversation. Change no files during brainstorming unless the human asks.
 
-**Before larger work**, turn the discussion into a short brief for the human to approve: the problem, the outcome, what must stay the same, what is not included, how to check success, and decisions made so far. Write success checks that someone could see pass or fail. Keep the brief in the conversation unless the human asks for a file.
+**Before larger work**, turn the discussion into a short brief for the human to approve: the problem, the outcome, what must stay the same, what is not included, how to check success, and decisions made so far. Write success checks that someone could see pass or fail. Keep the brief in the conversation unless the project follows `STEPS.md` or the human asks for a file.
 
 If the human has already approved a plan, use it without repeating the discussion. Begin implementation only after the human approves the work.
 
@@ -75,7 +86,7 @@ When pausing an unfinished discussion, offer a brief summary. Explain that other
 
 At the end of a larger piece of work, look back at what the human corrected, what the review found and what the checks caught.
 
-- **First time:** fix it and note it under that work's `STATUS.md` entry as "Seen once", with its cause.
+- **First time:** fix it and note it as "Seen once", with its cause, in `docs/IMPROVE.md`, or under that work's `STATUS.md` entry if the project has no such file.
 - **Second time, same cause:** propose one short rule or an automatic check to prevent it. The human approves changes to these rules.
 - If a rule already covers the mistake, find out why it was missed before adding another.
 - Suggest removing rules that are outdated or never help. Shorter instructions are followed better.
@@ -90,7 +101,7 @@ At the end of a larger piece of work, look back at what the human corrected, wha
 
 ## Decide or ask
 
-Take routine choices off the human and leave them the ones that matter. Approval covers the whole agreed outcome, so finish it without asking again at each step.
+Take routine choices off the human and leave them the ones that matter. Approval covers everything agreed for the current [pace](#pace): one step, or the whole task.
 
 **Decide yourself** when the project's files answer the question, or when the choice is inside the approved work and easy to undo. Mention a choice in one line if the human might have wanted something else.
 
@@ -101,7 +112,9 @@ Take routine choices off the human and leave them the ones that matter. Approval
 - something would be published, sent, merged, bought or shared
 - the work would grow beyond what was approved, or change something people already rely on
 
-**How to ask:** look for the answer in the project first. Ask one question at a time, in plain words, with the option you recommend and why. Keep working on anything that does not depend on the answer. Silence is not approval. If the human answers only part of a message, act on that part and keep the rest open.
+**Ask only when the human needs to evaluate something:** the result of a step, or a choice that is theirs. Make the routine choices within a step yourself, and do not ask permission for what was already requested.
+
+**How to ask:** look for the answer in the project first. Ask one question at a time, in plain words, with the option you recommend and why. Within the current step, keep working on anything that does not depend on the answer. Silence is not approval. If the human answers only part of a message, act on that part and keep the rest open.
 
 ## Make better choices
 
@@ -125,7 +138,7 @@ Take routine choices off the human and leave them the ones that matter. Approval
 Prioritize understanding and correctness over speed.
 
 - While brainstorming or designing, take one meaningful issue at a time. Explain the tradeoffs that matter, then wait for the human's answer. Leave room to change course.
-- While carrying out approved work, review each step yourself and continue to the end. Stop only for the reasons in [Decide or ask](#decide-or-ask).
+- While carrying out approved work, follow the current [pace](#pace).
 - When the human changes direction, follow the new request and say what happens to the unfinished work.
 
 ## Memory is opt-in
