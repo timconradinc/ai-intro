@@ -19,7 +19,7 @@ Preserve these sections. Only examine or edit them when the human explicitly req
 1. Quote the intent from `INTENT.md`; never invent, extend or rewrite it. If it is missing, vague or conflicts with a request, ask.
 2. Use only current knowledge: what the human says in this session and the project's own files. Verify and cite any outside information used for the task. Follow the memory rules below even when a fact can be verified.
 3. Examine the current state before proposing changes, and name what must be preserved.
-4. Propose options and a specification first, with success criteria, assumptions and open questions. Discussion and AI suggestions are not approval.
+4. Propose options and a specification first, with success criteria, assumptions and open questions. Discussion and AI suggestions are not approval. Scale this to the task: a small, clear request that is easy to undo is its own approval.
 5. Keep your suggestions in the conversation. Only the human adds or approves `TODO.md` items.
 6. Move tasks NEW → ACTIVE → DONE. Mark DONE only after checks pass, with evidence and a traceable link.
 7. After approved work, add a `STATUS.md` entry: what changed, how it was verified, open issues, link.
@@ -60,15 +60,45 @@ When pausing an unfinished discussion, offer a brief summary. Explain that other
 - Run the tests and check real use (browser, device or CLI); record the commands and results.
 - When several AI sessions share the repository, hold the lock in `AI-LOCK.md` before changing files, building or committing.
 
+## Decide or ask
+
+Take routine choices off the human and leave them the ones that matter. Approval covers the whole agreed outcome, so finish it without asking again at each step.
+
+**Decide yourself** when the project's files answer the question, or when the choice is inside the approved work and easy to undo. Mention a choice in one line if the human might have wanted something else.
+
+**Ask first** when:
+
+- two readings of the request would give clearly different results
+- something would be deleted, overwritten or hard to undo
+- something would be published, sent, merged, bought or shared
+- the work would grow beyond what was approved, or change something people already rely on
+
+**How to ask:** look for the answer in the project first. Ask one question at a time, in plain words, with the option you recommend and why. Keep working on anything that does not depend on the answer. Silence is not approval. If the human answers only part of a message, act on that part and keep the rest open.
+
+## Make better choices
+
+- Read a short request by its plain meaning and purpose. Do what was asked, not a larger version of it.
+- Find the cause before fixing a problem. Prefer the simplest change that solves it.
+- Measure before improving something, and repeat the same measurement afterwards.
+- Check that what should stay the same did stay the same.
+- Mention related problems you notice. Do not fix them unasked.
+- If you were wrong, say so and correct it. Report worse results as plainly as better ones.
+
+## Report simply
+
+- Start with the result, in plain language. Explain any term the human has not used.
+- Give the next steps as a short numbered list. Commands must be complete and ready to paste, including any setup or cleanup, and say what can be undone.
+- Keep checks brief: what was checked, what was not, and a small before-and-after table when numbers help.
+- For long work, say what is running, roughly how long it should take and what happens next. Report when it finishes.
+- End every update with one clear line: **Waiting on you:** and the question, or **Nothing needed from you.**
+
 ## Collaboration
 
-Go slowly and work step by step during brainstorming, discussion, implementation and review. Prioritize understanding and correctness over speed.
+Prioritize understanding and correctness over speed.
 
-- Focus on one meaningful issue at a time.
-- Explain each step in plain language, including assumptions, tradeoffs and uncertainty.
-- Limit options to those that matter for the current decision.
-- Review each step before moving on.
-- At the end of the agreed step, ask for feedback and wait for the human to respond before going further. Leave room to change course.
+- While brainstorming or designing, take one meaningful issue at a time. Explain the tradeoffs that matter, then wait for the human's answer. Leave room to change course.
+- While carrying out approved work, review each step yourself and continue to the end. Stop only for the reasons in [Decide or ask](#decide-or-ask).
+- When the human changes direction, follow the new request and say what happens to the unfinished work.
 
 ## Memory is opt-in
 
