@@ -28,6 +28,7 @@ You own the goal in [INTENT.md](INTENT.md) and can change the working rules in [
 
 | When you want to… | File | How to use it |
 | --- | --- | --- |
+| Go step by step | [STEPS.md](STEPS.md) | Copy it with the [docs](docs/) folder. The AI stops after each step and waits for you. Change the pace in [AGENTS.md](AGENTS.md#pace). |
 | Track ideas | [TODO.md](TODO.md) | Add a few words under NEW. Brainstorm there. Move to ACTIVE when approved work begins and DONE after verification. |
 | Track results | [STATUS.md](STATUS.md) | Have the AI record what changed, how it was checked and what remains open. |
 | Resume a discussion | [SESSION.md](SESSION.md) | Approve a short summary of decisions, proposals, open questions and the next step before saving it. |
