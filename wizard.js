@@ -96,15 +96,21 @@ find('#workingFiles').ontoggle = async () => {
       ...template,
       'INTENT.md': intent + '\n\n## Project\n\n' + name + '\n' + (extra ? '\n## Notes\n\n' + extra + '\n' : ''),
       'AGENTS.md': template['AGENTS.md'].trimEnd() + '\n\n## Response preferences\n\n' + form.elements.detail.value + '\n\n## Project privacy preference\n\n' + form.elements.privacy.value + '\n',
-      '.ai/STATUS.md': '# Project status\n\n## Current stage\n\nPlanning\n\n## Log\n',
+      '.ai/STATUS.md': '# Project status\n\n## Project context\n\nThese notes came from the project setup. Verify claims before reporting them as completed work.\n',
       '.ai/SESSION.md': '# Current discussion\n\n## Topic\n\n## Confirmed decisions\n\n## Proposals\n\n## Open questions\n\n## Next step\n',
       'README.md': [
-        '# ' + name, '', intent.slice('# Intent: '.length), '',
-        '## AI-IGNORE', '', '### Start here', '',
-        'Give your AI access to [AGENTS.md](AGENTS.md) and [INTENT.md](INTENT.md), then send this message:',
-        '', '> ' + find('blockquote').textContent, '', '### What you edit', '',
+        '# ' + name, '',
+        'Only two files need your input. Tell your AI to read this README to get started.', '',
+        '## For any AI', '',
+        '1. Read [INTENT.md](INTENT.md) first. Follow [AGENTS.md](AGENTS.md), including its privacy report. Skip AI-IGNORE sections and their subsections.',
+        '2. Check [TODO.md](TODO.md) and relevant project files. Use [.ai/STATUS.md](.ai/STATUS.md) for context. Check reported progress against evidence. Read [.ai/SESSION.md](.ai/SESSION.md) only with permission for this session and tool.',
+        '3. Explain the goal, current state, gaps and what to preserve in plain language. Separate facts from assumptions. If a file is unavailable, say so.',
+        '4. Recommend one next step. Analysis alone does not authorize changes. Keep approved context in .ai/ and leave the goal and new tasks to the human.', '',
+        '## AI-IGNORE', '', '### What you edit', '',
         '- [INTENT.md](INTENT.md) — update your goal or add details.',
         '- [TODO.md](TODO.md) — jot down ideas under NEW. Discuss them before starting work.', '',
+        'To start a conversation, give your AI access to the project and paste this request:', '',
+        '> ' + find('blockquote').textContent, '',
         'You can leave the other files alone. The .ai folder is part of the project and is shared when you push it.', '',
         '<details>', '<summary>Optional Git setup</summary>', '',
         'From the parent of the freshly extracted project folder, run in a POSIX shell:',
@@ -115,8 +121,9 @@ find('#workingFiles').ontoggle = async () => {
     }
     for (const [id, title] of [['decisions','Agreed decisions'], ['sources','Research and references'], ['historyNotes','Reported progress']]) {
       const value = find('#' + id).value.trim()
-      if (value) files['INTENT.md'] += '\n## ' + title + '\n\n' + value + '\n'
+      if (value) files['.ai/STATUS.md'] += '\n## ' + title + '\n\n' + value + '\n'
     }
+    files['.ai/STATUS.md'] += '\n## Verified work\n'
     const tasks = find('#tasks').value.trim()
     if (tasks) files['TODO.md'] = files['TODO.md'].replace('\n## NEW\n', () => '\n## NEW\n\n' + tasks + '\n')
     find('#archive').textContent = folder + '.zip'
@@ -124,7 +131,7 @@ find('#workingFiles').ontoggle = async () => {
     find('#git').textContent = git
     find('#remote').textContent = remote
     find('#intent').textContent = files['INTENT.md']
-    find('#rules').textContent = files['AGENTS.md']
+    find('#tasksPreview').textContent = files['TODO.md']
     find('#zipContent').hidden = false
 }
 find('#zipButton').onclick = () => download(folder + '.zip', zip(files, folder))

@@ -2,6 +2,12 @@
 
 # AI Scaffold: intent-led workflows
 
+## For any AI
+
+Read [INTENT.md](INTENT.md) first. In this repository it is a blank starter template. The first line of this README states the intent for ai-scaffold itself.
+
+Follow [AGENTS.md](AGENTS.md). Skip sections headed `AI-IGNORE` and their subsections. Examine the relevant files and compare what exists with the stated goal. Explain what works, what is missing and what must be preserved. Distinguish evidence from assumptions and recommend one next step. A request for analysis alone does not authorize changes.
+
 # AI-IGNORE
 
 Everything below this heading is for people. The [AI instructions](AGENTS.md#human-only-content) tell agents to skip this section. You can leave it in place.
