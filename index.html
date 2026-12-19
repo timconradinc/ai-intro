@@ -43,6 +43,13 @@
         <label><input type="radio" name="detail" value="Keep replies brief. Lead with the recommendation and summarize the checks.">Short and direct</label>
         <label><input type="radio" name="detail" value="Explain each step with examples and define unfamiliar terms.">Detailed, with examples</label>
       </div>
+      <h2 id="privacy">Privacy and memory</h2>
+      <p>These choices guide your AI. They can’t change or verify your provider’s settings.</p>
+      <div role="radiogroup" aria-labelledby="privacy">
+        <label><input type="radio" name="privacy" checked value="Keep sessions separate. Ask before using any earlier handoff.">Keep conversations separate (default)</label>
+        <label><input type="radio" name="privacy" value="Offer a handoff within this project. Ask before saving it and confirm which sessions and tools may use it.">Offer to save an approved project summary</label>
+        <label><input type="radio" name="privacy" value="Ask me about custom boundaries before working. Keep sessions separate until I explicitly approve any exception.">Ask me about custom privacy settings</label>
+      </div>
     </section>
     <section hidden>
       <h1 tabindex="-1">Your starter files</h1>
@@ -60,7 +67,7 @@
         <button type="button" id="copyRemote">Copy GitHub command</button>
       </details>
       <p>Start your first conversation with this prompt.</p>
-      <blockquote>Read AGENTS.md and INTENT.md. Summarize my goal, then help me explore one decision at a time. Wait for my answer before moving on.</blockquote>
+      <blockquote>Read AGENTS.md and INTENT.md. Start with a privacy report. Explain what context you use, where information is saved or shared, who can access it and what you cannot verify. Keep conversations separate unless I explicitly agree otherwise. Summarize my goal, then help me explore one decision at a time. Wait for my answer before moving on.</blockquote>
       <button type="button" id="copy">Copy prompt</button>
     </section>
     <p role="alert" id="error"></p>

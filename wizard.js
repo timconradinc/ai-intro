@@ -60,7 +60,7 @@ async function show(index) {
     files = {
       ...template,
       'INTENT.md': intent + '\n\n## Project\n\n' + name + '\n' + (extra ? '\n## Notes\n\n' + extra + '\n' : ''),
-      'AGENTS.md': template['AGENTS.md'].trimEnd() + '\n\n## Response preferences\n\n' + form.elements.detail.value + '\n',
+      'AGENTS.md': template['AGENTS.md'].trimEnd() + '\n\n## Response preferences\n\n' + form.elements.detail.value + '\n\n## Project privacy preference\n\n' + form.elements.privacy.value + '\n',
       '.ai/STATUS.md': '# Project status\n\n## Current stage\n\nPlanning\n\n## Log\n',
       '.ai/SESSION.md': '# Current discussion\n\n## Topic\n\n## Confirmed decisions\n\n## Proposals\n\n## Open questions\n\n## Next step\n',
       'README.md': [
@@ -102,7 +102,7 @@ async function show(index) {
 async function loadScaffold() {
   const paths = ['AGENTS.md', 'AI-LOCK.md', 'CLAUDE.md', 'TODO.md']
   const entries = await Promise.all(paths.map(async path => {
-    const response = await fetch('./' + path)
+    const response = await fetch('./' + path, {cache: 'no-cache'})
     if (!response.ok) throw new Error(path)
     const text = await response.text()
     if (!text.trim() || /^\s*<(?:!doctype|html)/i.test(text)) throw new Error(path)
@@ -126,7 +126,10 @@ async function loadScaffold() {
 find('#back').onclick = () => show(step - 1)
 find('#skip').onclick = () => {
   if (step === 1) notes.value = ''
-  if (step === 2) form.elements.detail[0].checked = true
+  if (step === 2) {
+    form.elements.detail[0].checked = true
+    form.elements.privacy[0].checked = true
+  }
   show(step + 1)
 }
 form.onsubmit = event => {

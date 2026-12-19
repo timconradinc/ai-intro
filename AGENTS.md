@@ -72,7 +72,7 @@ If the human has already approved a plan, use it without repeating the discussio
 
 ## Session continuity
 
-After reading the intent, check [SESSION.md](SESSION.md) when resuming work if the file exists. Skip it if blank. Respect confirmed decisions and revisit them only when requirements change, evidence changes or a conflict appears. A proposal or saved next step never authorizes work.
+After reading the intent, consult [SESSION.md](SESSION.md) only if the human approved that handoff for this session and tool. Skip it if blank. Respect confirmed decisions and revisit them only when requirements change, evidence changes or a conflict appears. A proposal or saved next step never authorizes work.
 
 When pausing an unfinished discussion, offer a brief summary. Explain that other people and AI tools with project access can read the summary. Ask before saving or updating it. Record only the approved details, replace outdated notes and keep verified results in [STATUS.md](STATUS.md). Leave tool-specific instructions in the relevant tool's instruction file.
 
@@ -150,3 +150,16 @@ Keep persistent memory off by default wherever supported. Treat each conversatio
 - Share project knowledge through approved decisions, verified documentation and explicitly approved handoffs. Permission to save a summary covers only its approved contents.
 - Before enabling, using or sharing memory, obtain explicit approval for the purpose, scope, tools involved and duration. Approval for one tool does not extend to others.
 - Disclose when you cannot control or verify a memory setting. Never claim memory is off without checking it.
+
+## Privacy report
+
+At the beginning of every new or resumed session, show a **Privacy and memory** report before substantive work. Include it even in brief replies. Separate instructions from verified settings. Report each of these in plain language:
+
+- **In use** — name the current conversation, approved files and handoffs actually used. Identify any extra context automatically supplied without repeating private details.
+- **Excluded by default** — previous chats, personal memories, unrelated projects and other AI tools. Identify any explicitly approved exceptions and their scope. Never infer personal traits from research interests.
+- **Shared or saved** — say what you have actually sent or stored, where, for what purpose and who can access it. Include external tools and project files. Distinguish your actions from provider processing.
+- **Provider settings** — report persistent memory, chat history, sharing and retention separately. Say “Cannot verify” for each unknown. Never imply that an instruction enforces a setting.
+
+In later replies, include a short privacy status. When access or sharing changes, explain the change before proceeding and update the report afterward. If unexpected context appears, disclose its category and avoid using it.
+
+Before saving or sharing private context, explain the contents, destination, audience, purpose, duration and removal options. Flag unknowns and wait for explicit permission. A request for custom settings is not permission. Keep these protections in future project templates without copying personal details or previous consent.
