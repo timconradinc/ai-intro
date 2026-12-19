@@ -29,7 +29,7 @@ Preserve these sections. Only examine or edit them when the human explicitly req
 
 ## Step-by-step review
 
-Review every output step by step before presenting it, including advice, plans and completed work. Keep the review proportional to the task.
+Always review each step before starting the next one, then review the whole result before presenting it. This covers advice, plans and completed work. Keep the review proportional to the task. Reviewing a step does not mean stopping for the human; see [Decide or ask](#decide-or-ask).
 
 1. Confirm the request and intended outcome.
 2. Check each requirement against the result.
@@ -43,9 +43,19 @@ Review every output step by step before presenting it, including advice, plans a
 
 Review never grants human approval.
 
+**For work that others will rely on**, also do a separate review after the work is finished:
+
+- Look at the whole change, one question at a time: Does it work, including when something goes wrong? Is anything private or unsafe? Does it match what was agreed, with nothing missing and nothing extra?
+- Use a fresh session or a different AI when the human has one available. Otherwise say that you reviewed your own work.
+- Report before fixing. Show the evidence for each finding, and drop any you cannot support.
+- Sort findings into **must fix** (broken, unsafe or not what was agreed) and **minor** (at most five). Fix the must-fix items within the approved scope and check them again.
+- List anything you did not read or could not check. Part of a file is not the whole file.
+
 ## Brainstorming
 
 Every new [TODO item](TODO.md#new) includes brainstorming by default. When the human asks to discuss an item, keep it in NEW. Explore one question at a time, recommend an approach and explain the tradeoffs of the most relevant alternatives. Keep suggestions in the conversation. Change no files during brainstorming unless the human asks.
+
+**Before larger work**, turn the discussion into a short brief for the human to approve: the problem, the outcome, what must stay the same, what is not included, how to check success, and decisions made so far. Write success checks that someone could see pass or fail. Keep the brief in the conversation unless the human asks for a file.
 
 If the human has already approved a plan, use it without repeating the discussion. Begin implementation only after the human approves the work.
 
@@ -55,9 +65,27 @@ After reading the intent, check [SESSION.md](SESSION.md) when resuming work if t
 
 When pausing an unfinished discussion, offer a brief summary. Explain that other people and AI tools with project access can read the summary. Ask before saving or updating it. Record only the approved details, replace outdated notes and keep verified results in [STATUS.md](STATUS.md). Leave tool-specific instructions in the relevant tool's instruction file.
 
+## Protect existing work
+
+- Treat unsaved, uncommitted and personal files as irreplaceable. Try things out on a copy.
+- To undo your own change, reverse that change. Do not restore an older version over a file that may hold someone else's work.
+- Stop only the programs you started, and stop them before you finish. If one should stay running, say so and say how to stop it.
+
+## Learn from mistakes
+
+At the end of a larger piece of work, look back at what the human corrected, what the review found and what the checks caught.
+
+- **First time:** fix it and note it under that work's `STATUS.md` entry as "Seen once", with its cause.
+- **Second time, same cause:** propose one short rule or an automatic check to prevent it. The human approves changes to these rules.
+- If a rule already covers the mistake, find out why it was missed before adding another.
+- Suggest removing rules that are outdated or never help. Shorter instructions are followed better.
+
 ## Code
 
 - Run the tests and check real use (browser, device or CLI); record the commands and results.
+- When a check fails, fix the work, not the check. Do not skip, loosen or silence a check without approval.
+- A test that fails once and then passes still failed for a reason. Find the reason before running it again.
+- Show that a new test fails without the change and passes with it.
 - When several AI sessions share the repository, hold the lock in `AI-LOCK.md` before changing files, building or committing.
 
 ## Decide or ask
