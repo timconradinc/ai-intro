@@ -5,18 +5,13 @@ const project = find('#project')
 const goal = find('#goal')
 const notes = find('#notes')
 const error = find('#error')
-const dialog = find('dialog')
+const dialog = find('dialog[aria-labelledby="about"]')
 let step = 0
 let template
 let files, folder
 
 find('#help').onclick = () => dialog.showModal()
 find('#close').onclick = () => dialog.close()
-find('#example').onclick = event => {
-  const sample = find('#sample')
-  sample.hidden = !sample.hidden
-  event.target.textContent = sample.hidden ? 'Show an example' : 'Hide example'
-}
 goal.oninput = () => goal.setCustomValidity('')
 project.oninput = () => project.setCustomValidity('')
 for (const [button, source] of [['#copy','blockquote'], ['#copyGit','#git'], ['#copyRemote','#remote']]) {
@@ -33,23 +28,63 @@ for (const [button, source] of [['#copy','blockquote'], ['#copyGit','#git'], ['#
   }
 }
 
-async function show(index) {
-  error.textContent = ''
-  if (index === 3) {
+function updateBackground() {
+  const enabled = find('#include').checked
+  find('#background').hidden = !enabled
+  find('#savedNote').hidden = enabled || ![...pages[1].querySelectorAll('textarea')].some(input => input.value.trim())
+}
+find('#include').onchange = updateBackground
+
+function buildPrompt() {
+  const parts = [goal.value.trim()]
+  if (find('#include').checked) {
+    for (const key of ['notes', 'decisions', 'tasks', 'sources', 'historyNotes']) {
+      const input = find('#' + key)
+      if (input.value.trim()) parts.push(input.labels[0].textContent + '\n' + input.value.trim())
+    }
+  }
+  parts.push([
+    'How to help me',
+    form.elements.detail.value,
+    'Start with a concise answer. If something essential is unclear, ask one focused question and explain why it matters. Let me set the pace.',
+    'Check your answer. Distinguish facts from assumptions, challenge faulty premises respectfully and flag uncertainty. For research, link to reliable sources you actually checked and say when you cannot verify a claim. Never invent references.',
+    'Ask before taking action on my behalf. If useful, offer one next step.'
+  ].join('\n'))
+  parts.push([
+    'Privacy and memory',
+    form.elements.privacy.value,
+    'Use only this conversation and information I approve. Never infer personal traits from my question. Start with a privacy report explaining what you use, where it is saved or shared, who can access it and how long it is retained. Report memory, history, sharing and retention separately. Say “Cannot verify” for unknown settings.',
+    'Keep later updates brief. Before saving or sharing private information, explain the purpose, recipients, duration and removal options, then wait for my permission.'
+  ].join('\n'))
+  return parts.join('\n\n')
+}
+
+find('#copyPrompt').onclick = async () => {
+  const message = find('#promptText')
+  try {
+    await navigator.clipboard.writeText(message.value)
+    find('#promptStatus').textContent = 'Copied. Paste it into your preferred chat.'
+  } catch {
+    message.select()
+    find('#promptStatus').textContent = 'Use your device’s Copy command on the selected text.'
+  }
+}
+
+find('#workingFiles').ontoggle = async () => {
+    if (!find('#workingFiles').open) return
+    const status = find('#zipStatus')
+    status.textContent = 'Preparing project files…'
     try {
       template ??= await loadScaffold()
     } catch {
-      error.textContent = 'Could not load the complete scaffold. Check your connection and try again.'
+      status.textContent = 'Could not load the files. Reopen this section to retry.'
       return
     }
-    if (step !== 2) return
+    if (step !== 3 || !find('#workingFiles').open) return
+    status.textContent = ''
     const intent = '# Intent: ' + goal.value.trim().replace(/\s+/g, ' ')
     const extra = notes.value.trim()
-    const name = project.value.trim()
-    // Interpolate only a restricted filename into shell commands and ZIP paths.
-    folder = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-project'
-    if (/^(con|prn|aux|nul|com\d|lpt\d)$/.test(folder)) folder += '-project'
+    const name = project.value.trim() || 'My project'
     const git = [
       'cd ' + folder + ' &&',
       'git init -b main &&',
@@ -78,12 +113,36 @@ async function show(index) {
         '', '```sh', remote, '```', '', '</details>', ''
       ].join('\n')
     }
+    for (const [id, title] of [['decisions','Agreed decisions'], ['sources','Research and references'], ['historyNotes','Reported progress']]) {
+      const value = find('#' + id).value.trim()
+      if (value) files['INTENT.md'] += '\n## ' + title + '\n\n' + value + '\n'
+    }
+    const tasks = find('#tasks').value.trim()
+    if (tasks) files['TODO.md'] = files['TODO.md'].replace('\n## NEW\n', () => '\n## NEW\n\n' + tasks + '\n')
     find('#archive').textContent = folder + '.zip'
     find('#manifest').textContent = Object.keys(files).sort().join('\n')
     find('#git').textContent = git
     find('#remote').textContent = remote
     find('#intent').textContent = files['INTENT.md']
     find('#rules').textContent = files['AGENTS.md']
+    find('#zipContent').hidden = false
+}
+find('#zipButton').onclick = () => download(folder + '.zip', zip(files, folder))
+
+function show(index) {
+  error.textContent = ''
+  if (index === 1) updateBackground()
+  if (index === 3) {
+    const name = project.value.trim() || 'My project'
+    // Interpolate only a restricted filename into shell commands and ZIP paths.
+    folder = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-project'
+    if (/^(con|prn|aux|nul|com\d|lpt\d)$/.test(folder)) folder += '-project'
+    find('#promptText').value = buildPrompt()
+    find('#promptStatus').textContent = ''
+    find('#projectOptions').open = false
+    find('#workingFiles').open = false
+    find('#zipContent').hidden = true
   }
   step = index
   pages.forEach((page, i) => page.hidden = i !== step)
@@ -94,7 +153,8 @@ async function show(index) {
   })
   find('#back').hidden = step === 0
   find('#skip').hidden = step !== 1 && step !== 2
-  find('#next').textContent = step === 3 ? 'Download ZIP ↓' : 'Continue →'
+  find('#next').hidden = step === 3
+  find('#next').textContent = step === 2 ? 'Build my prompt →' : 'Continue →'
   find('#progress').textContent = 'Step ' + (step + 1) + ' of 4'
   pages[step].querySelector('h1').focus()
 }
@@ -125,7 +185,7 @@ async function loadScaffold() {
 
 find('#back').onclick = () => show(step - 1)
 find('#skip').onclick = () => {
-  if (step === 1) notes.value = ''
+  if (step === 1) find('#include').checked = false
   if (step === 2) {
     form.elements.detail[0].checked = true
     form.elements.privacy[0].checked = true
@@ -134,20 +194,18 @@ find('#skip').onclick = () => {
 }
 form.onsubmit = event => {
   event.preventDefault()
-  if (!project.value.trim()) {
-    project.setCustomValidity('Enter a project name.')
-    project.reportValidity()
-    return
-  }
   if (!goal.value.trim()) {
-    goal.setCustomValidity('Write a short goal to get started.')
+    goal.setCustomValidity('Enter a question or idea to get started.')
     goal.reportValidity()
     return
   }
   if (step < 3) return show(step + 1)
+}
+
+function download(filename, blob) {
   const link = document.createElement('a')
-  link.download = folder + '.zip'
-  link.href = URL.createObjectURL(zip(files, folder))
+  link.download = filename
+  link.href = URL.createObjectURL(blob)
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 30000)
 }

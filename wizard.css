@@ -57,3 +57,24 @@ footer{align-items:flex-start}footer svg{flex:none}
 section h2{font-size:19px;margin-bottom:0}
 small{font-size:13px;color:#53617c;font-weight:500}
 .commands{background:#142446;color:#f4f7ff;padding:14px;border-radius:10px;margin-bottom:0}
+.actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.choices{display:grid;gap:10px}
+.choices button{border:1px solid #bdcbee;border-radius:12px;background:#f6f8ff;text-align:left;padding:14px 16px;font-size:16px}
+.choices small{display:block;margin-top:3px}
+#transfer{width:min(580px,94%);max-width:none;max-height:88vh;padding:24px}
+#transfer h2{margin-top:0}
+#transferError{color:#a72a2a}
+#fields label,#record label{display:block;margin-top:14px;font-weight:600}
+#fields textarea,#record textarea{margin-top:5px;padding:10px}
+#loaded:empty,#transferError:empty{display:none}
+#loaded{background:#eef4ff;border-radius:10px;padding:12px}
+.opt{display:block;padding:14px;border:1px solid #bdcbee;border-radius:10px;background:#f6f8ff;cursor:pointer;font-weight:600}
+#promptText{font-size:15px;margin:16px 0}
+#projectOptions{margin-top:22px}
+#workingFiles,#projectOptions{padding:10px}
+#projectOptions details{overflow-wrap:anywhere}
+#projectOptions .primary{margin-top:10px}
+#naming{margin-top:5px}
+.pasteGuide p{font-size:14px;margin:8px 0 14px}
+.pasteGuide details p{margin-bottom:0}
+kbd{font:600 .92em system-ui;white-space:nowrap}

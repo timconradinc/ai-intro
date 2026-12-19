@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Start a project · AI Scaffold</title>
+<title>Build a prompt · AI Scaffold</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="wizard.css">
 <script defer src="wizard.js"></script>
+<script defer src="portable.js"></script>
 </head>
 <body>
 <header>
@@ -14,30 +15,53 @@
   <button id="help">How it works <span aria-hidden="true">?</span></button>
 </header>
 <main>
-  <aside aria-label="Project setup">
-    <p class="label">Project setup</p>
-    <ol><li data-step="1" aria-current="step">Your project</li><li data-step="2">Project details</li><li data-step="3">AI preferences</li><li data-step="4">Get your files</li></ol>
+  <aside aria-label="Prompt builder">
+    <p class="label">Prompt builder</p>
+    <ol><li data-step="1" aria-current="step">Your question</li><li data-step="2">Background</li><li data-step="3">Response style</li><li data-step="4">Your prompt</li></ol>
   </aside>
   <form>
     <p class="label" id="progress">Step 1 of 4</p>
     <section>
-      <h1 tabindex="-1">Start a project</h1>
-      <label class="field" for="project">Project name</label>
-      <input id="project" required maxlength="80" placeholder="Community garden" autocomplete="off">
-      <label class="field" for="goal">What would you like to accomplish?</label>
-      <p id="hint">Describe your idea in your own words. One sentence is enough to get started.</p>
-      <textarea id="goal" required rows="3" maxlength="600" placeholder="I want to…" aria-describedby="hint"></textarea>
-      <button type="button" id="example">Show an example</button>
-      <p id="sample" hidden>I want to plan a neighborhood garden that families can care for together.</p>
+      <h1 tabindex="-1"><label for="goal">What would you like to ask?</label></h1>
+      <p id="hint">Start with your own words. We’ll build a prompt you can copy and paste. No AI is connected.</p>
+      <textarea id="goal" required rows="5" maxlength="600" placeholder="What would it take to start a community garden on my block?" aria-describedby="hint"></textarea>
+      <div class="actions">
+        <button type="button" id="example">Try the community garden</button>
+        <button type="button" id="openProject">Open a saved project</button>
+        <input type="file" id="file" hidden accept=".json,application/json">
+      </div>
+      <details id="naming">
+        <summary>Name this project (optional)</summary>
+        <label class="field" for="project">Project name</label>
+        <input id="project" maxlength="80" placeholder="My project" autocomplete="off">
+      </details>
+      <p role="status" id="loaded"></p>
     </section>
     <section hidden>
-      <h1 tabindex="-1"><label for="notes">What else should your AI know?</label></h1>
-      <p>Optional. Include any constraints, what to preserve or how you’ll know the project worked.</p>
-      <textarea id="notes" rows="5" placeholder="Something important to keep in mind…"></textarea>
+      <h1 tabindex="-1">Would you like to share any background?</h1>
+      <p>You decide what goes into your prompt. Nothing here is sent to an AI.</p>
+      <label class="opt"><input type="checkbox" id="include">Include my background in the prompt</label>
+      <div id="background" hidden>
+      <label for="notes" class="field">What do you already know?</label>
+      <p>Add what you’ve tried, what you’re curious about or a source to consider. Leave out sensitive details.</p>
+      <textarea id="notes" maxlength="12000" rows="3" placeholder="Something important to keep in mind…"></textarea>
+      <details id="record">
+        <summary>Decisions, progress and next steps</summary>
+        <label for="decisions">Agreed decisions</label>
+        <textarea id="decisions" maxlength="12000" rows="2"></textarea>
+        <label for="tasks">Open questions and tasks</label>
+        <textarea id="tasks" maxlength="12000" rows="3"></textarea>
+        <label for="sources">Research and references</label>
+        <textarea id="sources" maxlength="12000" rows="2"></textarea>
+        <label for="historyNotes">Progress so far</label>
+        <textarea id="historyNotes" maxlength="12000" rows="2"></textarea>
+      </details>
+      </div>
+      <p id="savedNote" hidden>There are saved details to review. They stay in your project files even when excluded from your prompt.</p>
     </section>
     <section hidden>
       <h1 tabindex="-1" id="style">How should your AI explain things?</h1>
-      <p>Optional. Your AI will take one step at a time and ask before making changes.</p>
+      <p>We’ll ask for a direct answer, careful fact-checking and one step at a time. Choose how much detail you want.</p>
       <div role="radiogroup" aria-labelledby="style">
         <label><input type="radio" name="detail" checked value="Use plain language and explain important tradeoffs.">Plain language (default)</label>
         <label><input type="radio" name="detail" value="Keep replies brief. Lead with the recommendation and summarize the checks.">Short and direct</label>
@@ -52,12 +76,42 @@
       </div>
     </section>
     <section hidden>
-      <h1 tabindex="-1">Your starter files</h1>
+      <h1 tabindex="-1">Your prompt</h1>
+      <p>Review and edit the message below. Copy it, then paste it into a chat of your choice when you’re ready.</p>
+      <textarea id="promptText" rows="13" aria-label="Your prompt" spellcheck="false"></textarea>
+      <button type="button" id="copyPrompt" class="primary">Copy my prompt</button>
+      <p id="promptStatus" role="status"></p>
+      <div class="pasteGuide">
+        <h2>Where can I use this?</h2>
+        <p>Use a chat you already have. You don’t need a browser version or an extra plug-in.</p>
+        <details open><summary>An app on my computer</summary>
+          <p>Open your installed AI app from the Start menu on Windows or Applications on Mac. Start a new chat, click the message box and paste with <kbd>Ctrl + V</kbd> on Windows or <kbd>⌘ + V</kbd> on Mac.</p>
+        </details>
+        <details><summary>A website in my browser</summary>
+          <p>Open your AI chat website in another tab. Start a new chat, click the message box and choose Paste from the right-click menu.</p>
+        </details>
+        <details><summary>An app on my phone or tablet</summary>
+          <p>On this device, switch to your AI app. Start a new chat, press and hold inside the message box, then tap Paste.</p>
+        </details>
+        <p>Check your chat’s privacy settings and review the pasted text before sending. Copying puts the message on your device’s clipboard, which may sync across devices.</p>
+      </div>
+      <small>Edits here affect only the copied message. Going back rebuilds it from your answers.</small>
+      <details id="projectOptions"><summary>Save, share or download a project</summary>
+      <p>Project files use your original answers, including any saved background you left out of the prompt. Review them before sharing.</p>
+      <p>Keep a copy for yourself, pass work to a teammate or give someone a fresh starting point.</p>
+      <div class="choices">
+        <button type="button" id="save">Save my project<small>Reopen your answers here later.</small></button>
+        <button type="button" id="handoff">Share a project in progress<small>Choose what the next person needs to continue.</small></button>
+        <button type="button" id="reuse">Create a reusable template<small>Give someone a head start on their own project.</small></button>
+      </div>
+      <p>Open these files with <b>Open a saved project</b> on the first screen. Only the answers you enter here are saved. Changes in other apps won’t sync.</p>
+      <details id="workingFiles"><summary>Download project files (ZIP)</summary>
+      <div id="zipContent" hidden>
       <p>Extract <strong id="archive"></strong> in a new location. Open README.md first. Your goal is in INTENT.md and your ideas go in TODO.md.</p>
       <details><summary>INTENT.md · Your goal</summary><pre id="intent"></pre></details>
       <details><summary>AGENTS.md · Working rules</summary><pre id="rules"></pre></details>
       <details><summary>All included files</summary><pre id="manifest"></pre></details>
-      <h2>Set up Git <small>Optional</small></h2>
+      <details><summary>Set up Git (optional)</summary>
       <p>Open a terminal in the folder containing your extracted project. Run these commands there.</p>
       <pre class="commands" id="git"></pre>
       <button type="button" id="copyGit">Copy Git commands</button>
@@ -66,9 +120,13 @@
         <pre class="commands" id="remote"></pre>
         <button type="button" id="copyRemote">Copy GitHub command</button>
       </details>
+      </details>
       <p>Start your first conversation with this prompt.</p>
       <blockquote>Read AGENTS.md and INTENT.md. Start with a privacy report. Explain what context you use, where information is saved or shared, who can access it and what you cannot verify. Keep conversations separate unless I explicitly agree otherwise. Summarize my goal, then help me explore one decision at a time. Wait for my answer before moving on.</blockquote>
-      <button type="button" id="copy">Copy prompt</button>
+      <button type="button" id="copy">Copy project instructions</button>
+      <button type="button" id="zipButton" class="primary">Download ZIP ↓</button>
+      </div><p id="zipStatus" role="status"></p></details>
+      </details>
     </section>
     <p role="alert" id="error"></p>
     <nav>
@@ -79,10 +137,21 @@
   </form>
 </main>
 <footer><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="2"/><path d="M5 7V4a3 3 0 0 1 6 0v3M8 10v2"/></svg>Your answers stay in this browser until you share the files.</footer>
+<dialog id="transfer" aria-labelledby="transferTitle">
+  <h2 id="transferTitle"></h2>
+  <p id="explain"></p>
+  <div id="fields"></div>
+  <p>Files are readable by anyone who has a copy. Remove private details. AI preferences, memory permissions and chats stay out.</p>
+  <p id="transferError" role="alert"></p>
+  <div class="actions">
+    <button id="cancelTransfer">Cancel</button>
+    <button id="confirmTransfer" class="primary"></button>
+  </div>
+</dialog>
 <dialog aria-labelledby="about">
   <h2 id="about">How it works</h2>
-  <p>Enter a project name and one goal. Skip the next two questions or add details and choose how much explanation you want.</p>
-  <p>Review your project files and download them as a ZIP. This page creates the files locally. Reloading clears your answers.</p>
+  <p>Write a question. Add background only if you want it in the prompt, then choose your preferred response style.</p>
+  <p>Your browser combines your answers with written instructions. It does not call an AI. You decide where to paste the result. Save a project before leaving if you want to reopen your answers.</p>
   <p>Before sharing, check your AI tool’s memory settings. The instructions can’t change those settings for you.</p>
   <p>Need help? <a href="START.md" target="_blank" rel="noopener">Session prompts</a> · <a href="README.md#popular-skills-by-ai" target="_blank" rel="noopener">Tool guides</a></p>
   <button class="primary" id="close">Got it</button>
